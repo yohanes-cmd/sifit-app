@@ -12,8 +12,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('galleries', function (Blueprint $table) {
-            $table->string('status')->default('published')->after('is_active'); // draft, published, scheduled
-            $table->timestamp('published_at')->nullable()->after('status');
+            if (! Schema::hasColumn('galleries', 'status')) {
+                $table->string('status')->default('published')->after('is_active'); // draft, published, scheduled
+            }
+            if (! Schema::hasColumn('galleries', 'published_at')) {
+                $table->timestamp('published_at')->nullable()->after('status');
+            }
         });
     }
 
@@ -23,7 +27,16 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('galleries', function (Blueprint $table) {
-            $table->dropColumn(['status', 'published_at']);
+            $dropCols = [];
+            if (Schema::hasColumn('galleries', 'status')) {
+                $dropCols[] = 'status';
+            }
+            if (Schema::hasColumn('galleries', 'published_at')) {
+                $dropCols[] = 'published_at';
+            }
+            if (! empty($dropCols)) {
+                $table->dropColumn($dropCols);
+            }
         });
     }
 };
