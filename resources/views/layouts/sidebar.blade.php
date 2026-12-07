@@ -115,6 +115,12 @@
                             <span> Katalog Obat </span>
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('master-logistik.*') ? 'active' : '' }}" href="{{ route('master-logistik.index') }}">
+                            <i class="las la-boxes menu-icon"></i>
+                            <span> Katalog Logistik </span>
+                        </a>
+                    </li>
                     @endif
 
                     @if($isSuperAdmin)
@@ -151,6 +157,13 @@
                         <a class="nav-link {{ request()->routeIs('master-obat.*') ? 'active' : '' }}" href="{{ route('master-obat.index') }}">
                             <i class="las la-pills menu-icon"></i>
                             <span> Master Obat </span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('master-logistik.*') ? 'active' : '' }}" href="{{ route('master-logistik.index') }}">
+                            <i class="las la-boxes menu-icon"></i>
+                            <span> Master Logistik </span>
                         </a>
                     </li>
 

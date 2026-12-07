@@ -175,11 +175,16 @@
                                     <input type="text" class="form-control" name="new_nama_obat" id="new_nama_obat" value="{{ old('new_nama_obat') }}" placeholder="Contoh: Paracetamol 500mg Tablet">
                                 </div>
 
-                                {{-- Batch Obat / Kode Kemkes --}}
+                                {{-- No. Batch / No. Lot & Kode Kemkes --}}
                                 <div class="col-md-4">
-                                    <label class="form-label" id="labelNewKodeKemkes">Batch Obat</label>
-                                    <input type="text" class="form-control" name="new_kode_kemkes" id="new_kode_kemkes" value="{{ old('new_kode_kemkes') }}" placeholder="Contoh: BATCH-001">
-                                    <small class="text-muted" id="helpNewKodeKemkes" style="font-size: 11px;">Nomor batch produksi master obat.</small>
+                                    <label class="form-label">No. Batch / No. Lot</label>
+                                    <input type="text" class="form-control" name="new_no_batch" id="new_no_batch" value="{{ old('new_no_batch') }}" placeholder="Contoh: BATCH-001 / LOT-001">
+                                    <small class="text-muted" style="font-size: 11px;">Nomor batch obat atau nomor lot logistik.</small>
+                                </div>
+                                <div class="col-md-4" id="wrapperNewKodeKemkes" style="{{ old('new_kategori', 'Obat') === 'Logistik' ? '' : 'display: none;' }}">
+                                    <label class="form-label" id="labelNewKodeKemkes">Kode Kemkes / KFA</label>
+                                    <input type="text" class="form-control" name="new_kode_kemkes" id="new_kode_kemkes" value="{{ old('new_kode_kemkes') }}" placeholder="Contoh: 93001234 / KRD, KN">
+                                    <small class="text-muted" id="helpNewKodeKemkes" style="font-size: 11px;">Kode standarisasi Kementerian Kesehatan / KFA logistik.</small>
                                 </div>
 
                                 {{-- Satuan --}}
@@ -237,11 +242,11 @@
                                                 data-kode="{{ $master->kode_obat }}"
                                                 data-nama="{{ $master->nama_obat }}"
                                                 data-kategori="{{ $master->kategori }}"
-                                                data-batch="{{ $master->kode_kemkes }}"
+                                                data-batch="{{ $master->no_batch ?: $master->kode_kemkes }}"
                                                 data-satuan="{{ $master->satuan }}"
                                                 data-harga="{{ $master->harga }}"
                                                 {{ old('master_obat_id') == $master->id ? 'selected' : '' }}>
-                                            {{ $master->kode_obat }} - {{ $master->nama_obat }} ({{ $master->satuan }})@if($master->kode_kemkes) - [{{ $master->kategori == 'Logistik' ? 'Kemkes: ' : 'Batch: ' }}{{ $master->kode_kemkes }}]@endif
+                                            {{ $master->kode_obat }} - {{ $master->nama_obat }} ({{ $master->satuan }})@if($master->no_batch) - [Batch/Lot: {{ $master->no_batch }}]@endif @if($master->kategori == 'Logistik' && $master->kode_kemkes) - [Kemkes: {{ $master->kode_kemkes }}]@endif
                                         </option>
                                     @endforeach
                                 </select>
@@ -499,17 +504,9 @@
             wrapperGol.style.display = (kat === 'Logistik') ? 'none' : 'block';
         }
 
-        const labelNew = document.getElementById('labelNewKodeKemkes');
-        const inputNew = document.getElementById('new_kode_kemkes');
-        const helpNew = document.getElementById('helpNewKodeKemkes');
-        if (kat === 'Logistik') {
-            if (labelNew) labelNew.textContent = 'Kode Kemkes / KFA';
-            if (inputNew) inputNew.placeholder = 'Contoh: 93001234 / KRD, KN';
-            if (helpNew) helpNew.textContent = 'Kode standarisasi Kementerian Kesehatan / KFA logistik.';
-        } else {
-            if (labelNew) labelNew.textContent = 'Batch Obat';
-            if (inputNew) inputNew.placeholder = 'Contoh: BATCH-001';
-            if (helpNew) helpNew.textContent = 'Nomor batch produksi master obat.';
+        const wrapperKemkes = document.getElementById('wrapperNewKodeKemkes');
+        if (wrapperKemkes) {
+            wrapperKemkes.style.display = (kat === 'Logistik') ? 'block' : 'none';
         }
     }
 
@@ -571,10 +568,9 @@
                     if (selectedOption.getAttribute('data-harga')) {
                         inputHarga.value = selectedOption.getAttribute('data-harga');
                     }
-                    const kat = selectedOption.getAttribute('data-kategori');
                     const batchOrKemkes = selectedOption.getAttribute('data-batch');
                     const inputNoBatch = document.getElementById('no_batch');
-                    if (kat === 'Obat' && batchOrKemkes && inputNoBatch) {
+                    if (batchOrKemkes && inputNoBatch) {
                         if (!inputNoBatch.value || inputNoBatch.dataset.autoSync === 'true') {
                             inputNoBatch.value = batchOrKemkes;
                             inputNoBatch.dataset.autoSync = 'true';
@@ -624,17 +620,14 @@
             });
         }
 
-        const inputNewBatch = document.getElementById('new_kode_kemkes');
+        const inputNewBatch = document.getElementById('new_no_batch');
         const inputNoBatch = document.getElementById('no_batch');
         if (inputNewBatch && inputNoBatch) {
             inputNewBatch.addEventListener('input', function() {
                 if (document.getElementById('is_new_master')?.value === '1') {
-                    const kat = document.getElementById('new_kategori')?.value;
-                    if (kat === 'Obat') {
-                        if (!inputNoBatch.value || inputNoBatch.dataset.autoSync === 'true') {
-                            inputNoBatch.value = this.value;
-                            inputNoBatch.dataset.autoSync = 'true';
-                        }
+                    if (!inputNoBatch.value || inputNoBatch.dataset.autoSync === 'true') {
+                        inputNoBatch.value = this.value;
+                        inputNoBatch.dataset.autoSync = 'true';
                     }
                 }
             });

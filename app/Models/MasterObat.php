@@ -142,11 +142,11 @@ class MasterObat extends Model
     }
 
     /**
-     * Accessor untuk batch_obat (alias dari kode_kemkes untuk kategori Obat).
+     * Accessor untuk batch_obat (mengutamakan kolom no_batch, fallback ke kode_kemkes lama).
      */
     public function getBatchObatAttribute(): ?string
     {
-        return $this->kode_kemkes;
+        return $this->no_batch ?: $this->kode_kemkes;
     }
 
     /**
@@ -154,26 +154,30 @@ class MasterObat extends Model
      */
     public function setBatchObatAttribute(?string $value): void
     {
-        $this->attributes['kode_kemkes'] = $value;
+        $this->attributes['no_batch'] = $value;
     }
 
     /**
-     * Label dinamis berdasarkan kategori: Batch Obat (untuk Obat) atau Kode Kemkes (untuk Logistik).
+     * Label dinamis berdasarkan kategori: No. Batch / No. Lot (untuk Obat) atau Kode Kemkes (untuk Logistik).
      */
     public function getLabelBatchOrKemkesAttribute(): string
     {
-        return $this->kategori === 'Logistik' ? 'Kode Kemkes' : 'Batch Obat';
+        return $this->kategori === 'Logistik' ? 'Kode Kemkes' : 'No. Batch / No. Lot';
     }
 
     /**
-     * Teks identifikasi dinamis dengan prefix (Batch: ... atau Kemkes: ...).
+     * Teks identifikasi dinamis dengan prefix.
      */
     public function getFormattedBatchOrKemkesAttribute(): string
     {
-        if (empty($this->kode_kemkes)) {
-            return '-';
+        $parts = [];
+        if (! empty($this->no_batch)) {
+            $parts[] = 'Batch/Lot: '.$this->no_batch;
+        }
+        if ($this->kategori === 'Logistik' && ! empty($this->kode_kemkes)) {
+            $parts[] = 'Kemkes: '.$this->kode_kemkes;
         }
 
-        return ($this->kategori === 'Logistik' ? 'Kemkes: ' : 'Batch: ').$this->kode_kemkes;
+        return ! empty($parts) ? implode(' | ', $parts) : '-';
     }
 }

@@ -51,7 +51,7 @@ class TransaksiController extends Controller
             }
         } else {
             // Untuk Super Admin: Menampilkan pemasukan obat dari pemasok luar ke gudang pusat
-            $query->with(['gudangTujuan', 'pemasok', 'user'])
+            $query->with(['gudangTujuan', 'pemasok', 'user', 'detailTransaksis'])
                 ->withCount('detailTransaksis')
                 ->where('jenis_transaksi', 'pemasukan');
 
@@ -102,23 +102,61 @@ class TransaksiController extends Controller
         }
 
         $request->validate([
-            'tanggal' => 'required|date',
+            'tgl_sbbk' => 'required|date',
+            'tgl_diterima' => 'required|date',
             'nomor_surat' => 'required|string',
             'gudang_tujuan_id' => 'required|exists:gudangs,id',
             'pemasok_id' => 'nullable|exists:pemasoks,id',
             'catatan' => 'nullable|string',
             'items' => 'required|array|min:1',
             'items.*.master_obat_id' => 'required|exists:master_obats,id',
-            'items.*.no_batch' => 'required|string',
+            'items.*.no_batch' => 'required|string|max:100',
             'items.*.exp_date' => 'required|date',
             'items.*.jumlah' => 'required|integer|min:1',
+            'items.*.harga_satuan' => 'required|numeric|min:0',
+        ], [
+            'tgl_sbbk.required' => 'Tanggal SBBK wajib diisi.',
+            'tgl_diterima.required' => 'Tanggal Diterima wajib diisi.',
+            'items.*.no_batch.required' => 'No. Batch / No. Lot wajib diisi untuk setiap item.',
+            'items.*.harga_satuan.required' => 'Harga per pcs (satuan terkecil) wajib diisi untuk setiap batch.',
+            'items.*.harga_satuan.min' => 'Harga per pcs minimal 0.',
         ]);
+
+        // Validasi konsistensi harga per batch (beda batch beda harga)
+        $seenBatchPrices = [];
+        foreach ($request->items as $item) {
+            $obatId = (int) $item['master_obat_id'];
+            $batch = trim($item['no_batch']);
+            $harga = (float) $item['harga_satuan'];
+            $key = $obatId.'__'.$batch;
+
+            if (isset($seenBatchPrices[$key]) && abs($seenBatchPrices[$key] - $harga) > 0.001) {
+                $obatNama = MasterObat::find($obatId)?->nama_obat ?? "ID {$obatId}";
+
+                return redirect()->back()->withInput()->with('error', "Item '{$obatNama}' dengan No. Batch/Lot '{$batch}' diinput lebih dari satu kali dengan harga berbeda. Gunakan No. Batch/Lot berbeda untuk harga yang berbeda.");
+            }
+            $seenBatchPrices[$key] = $harga;
+
+            $existingStok = StokObat::where('gudang_id', $request->gudang_tujuan_id)
+                ->where('master_obat_id', $obatId)
+                ->where('no_batch', $batch)
+                ->first();
+
+            if ($existingStok && $existingStok->jumlah > 0 && (float) $existingStok->harga_satuan > 0 && abs((float) $existingStok->harga_satuan - $harga) > 0.001) {
+                $obatNama = MasterObat::find($obatId)?->nama_obat ?? "ID {$obatId}";
+                $existingFormatted = number_format((float) $existingStok->harga_satuan, 0, ',', '.');
+
+                return redirect()->back()->withInput()->with('error', "Stok '{$obatNama}' dengan No. Batch/Lot '{$batch}' sudah terdaftar di gudang ini dengan harga Rp {$existingFormatted}/pcs. Gunakan No. Batch/Lot berbeda jika harga berbeda.");
+            }
+        }
 
         DB::beginTransaction();
         try {
             $transaksi = Transaksi::create([
                 'nomor_surat' => $request->nomor_surat,
-                'tanggal' => $request->tanggal,
+                'tanggal' => $request->tgl_diterima,
+                'tgl_sbbk' => $request->tgl_sbbk,
+                'tgl_diterima' => $request->tgl_diterima,
                 'jenis_transaksi' => 'pemasukan',
                 'gudang_asal_id' => null,
                 'gudang_tujuan_id' => $request->gudang_tujuan_id,
@@ -131,15 +169,16 @@ class TransaksiController extends Controller
                 DetailTransaksi::create([
                     'transaksi_id' => $transaksi->id,
                     'master_obat_id' => $item['master_obat_id'],
-                    'no_batch' => $item['no_batch'],
+                    'no_batch' => trim($item['no_batch']),
                     'exp_date' => $item['exp_date'],
                     'jumlah' => $item['jumlah'],
+                    'harga_satuan' => (float) $item['harga_satuan'],
                 ]);
             }
 
             DB::commit();
 
-            return redirect()->route('pemasukan.index')->with('success', 'Transaksi Pemasukan berhasil disimpan!');
+            return redirect()->route('pemasukan.show', $transaksi->id)->with('success', 'Transaksi Pemasukan berhasil disimpan!');
         } catch (\Exception $e) {
             DB::rollBack();
 
@@ -201,13 +240,13 @@ class TransaksiController extends Controller
             'Content-Disposition' => 'attachment; filename="template_pemasukan.csv"',
         ];
 
-        $columns = ['nomor_surat', 'tanggal', 'gudang_id', 'pemasok_id', 'kode_obat', 'no_batch', 'exp_date', 'jumlah', 'catatan'];
+        $columns = ['nomor_surat', 'tgl_sbbk', 'tgl_diterima', 'gudang_id', 'pemasok_id', 'kode_obat', 'no_batch', 'exp_date', 'jumlah', 'harga_satuan', 'catatan'];
 
         $callback = function () use ($columns) {
             $file = fopen('php://output', 'w');
             fputcsv($file, $columns);
-            fputcsv($file, ['SURAT-001', date('Y-m-d'), '1', '1', 'OBT-001', 'BATCH-001', date('Y').'-12-31', '100', 'Pemasukan dari CSV']);
-            fputcsv($file, ['SURAT-001', date('Y-m-d'), '1', '1', 'OBT-002', 'BATCH-002', date('Y').'-12-31', '50', '']);
+            fputcsv($file, ['SURAT-001', date('Y-m-d'), date('Y-m-d'), '1', '1', 'OBT-001', 'BATCH-001', date('Y').'-12-31', '100', '1500', 'Pemasukan dari CSV']);
+            fputcsv($file, ['SURAT-001', date('Y-m-d'), date('Y-m-d'), '1', '1', 'OBT-002', 'BATCH-002', date('Y').'-12-31', '50', '3000', '']);
             fclose($file);
         };
 
@@ -236,21 +275,40 @@ class TransaksiController extends Controller
             $currentTransaksi = null;
 
             while (($row = fgetcsv($file)) !== false) {
-                if (count($row) < 7) {
+                if (count($row) < 8) {
                     $skippedRows++;
 
                     continue;
                 }
 
-                $nomorSurat = trim($row[0]);
-                $tanggal = trim($row[1]);
-                $gudangId = trim($row[2]);
-                $pemasokId = ! empty(trim($row[3])) ? trim($row[3]) : null;
-                $kodeObat = trim($row[4]);
-                $noBatch = trim($row[5]);
-                $expDate = trim($row[6]);
-                $jumlah = isset($row[7]) ? (int) trim($row[7]) : 1;
-                $catatan = isset($row[8]) ? trim($row[8]) : null;
+                // Mendukung format baru (11 kolom: tgl_sbbk, tgl_diterima, ..., harga_satuan) & format lama (9 kolom)
+                $isNewFormat = count($row) >= 10 && strtotime(trim($row[2])) !== false;
+
+                if ($isNewFormat) {
+                    $nomorSurat = trim($row[0]);
+                    $tglSbbk = trim($row[1]) ?: now()->toDateString();
+                    $tglDiterima = trim($row[2]) ?: $tglSbbk;
+                    $gudangId = trim($row[3]);
+                    $pemasokId = ! empty(trim($row[4])) ? trim($row[4]) : null;
+                    $kodeObat = trim($row[5]);
+                    $noBatch = trim($row[6]);
+                    $expDate = trim($row[7]);
+                    $jumlah = isset($row[8]) ? (int) trim($row[8]) : 1;
+                    $hargaSatuan = isset($row[9]) && is_numeric(trim($row[9])) ? (float) trim($row[9]) : 0;
+                    $catatan = isset($row[10]) ? trim($row[10]) : null;
+                } else {
+                    $nomorSurat = trim($row[0]);
+                    $tglSbbk = trim($row[1]) ?: now()->toDateString();
+                    $tglDiterima = $tglSbbk;
+                    $gudangId = trim($row[2]);
+                    $pemasokId = ! empty(trim($row[3])) ? trim($row[3]) : null;
+                    $kodeObat = trim($row[4]);
+                    $noBatch = trim($row[5]);
+                    $expDate = trim($row[6]);
+                    $jumlah = isset($row[7]) ? (int) trim($row[7]) : 1;
+                    $hargaSatuan = 0;
+                    $catatan = isset($row[8]) ? trim($row[8]) : null;
+                }
 
                 $masterObat = MasterObat::where('kode_obat', $kodeObat)->first();
                 if (! $masterObat) {
@@ -263,7 +321,9 @@ class TransaksiController extends Controller
                     $currentNomorSurat = $nomorSurat;
                     $currentTransaksi = Transaksi::create([
                         'nomor_surat' => $nomorSurat,
-                        'tanggal' => $tanggal ?: now()->toDateString(),
+                        'tanggal' => $tglDiterima,
+                        'tgl_sbbk' => $tglSbbk,
+                        'tgl_diterima' => $tglDiterima,
                         'jenis_transaksi' => 'pemasukan',
                         'gudang_asal_id' => null,
                         'gudang_tujuan_id' => $gudangId ?: null,
@@ -279,6 +339,7 @@ class TransaksiController extends Controller
                     'no_batch' => $noBatch,
                     'exp_date' => $expDate,
                     'jumlah' => $jumlah,
+                    'harga_satuan' => $hargaSatuan,
                 ]);
 
                 $importedRows++;
@@ -349,6 +410,41 @@ class TransaksiController extends Controller
         return view('transaksi.pengeluaran.index', compact('transaksis', 'gudangs', 'selectedGudang', 'isOpd'));
     }
 
+    /**
+     * Ambil harga satuan per pcs untuk batch tertentu pada gudang sumber.
+     * Prioritas: stok_obats.harga_satuan -> detail_transaksis pemasukan batch terkait -> master_obats.harga.
+     */
+    private function resolveBatchHarga(int $gudangId, int $masterObatId, string $batch, ?StokObat $stok = null): float
+    {
+        if (! $stok) {
+            $stok = StokObat::where('gudang_id', $gudangId)
+                ->where('master_obat_id', $masterObatId)
+                ->where('no_batch', $batch)
+                ->first();
+        }
+
+        if ($stok && (float) $stok->harga_satuan > 0) {
+            return (float) $stok->harga_satuan;
+        }
+
+        $pemasukanDetail = DetailTransaksi::where('master_obat_id', $masterObatId)
+            ->where('no_batch', $batch)
+            ->where('harga_satuan', '>', 0)
+            ->whereHas('transaksi', function ($q) {
+                $q->where('jenis_transaksi', 'pemasukan');
+            })
+            ->latest('id')
+            ->first();
+
+        if ($pemasukanDetail) {
+            return (float) $pemasukanDetail->harga_satuan;
+        }
+
+        $obat = $stok?->masterObat ?? MasterObat::find($masterObatId);
+
+        return (float) ($obat->harga ?? 0);
+    }
+
     public function getStokByGudang(Gudang $gudang)
     {
         $stocks = StokObat::with('masterObat')
@@ -356,8 +452,9 @@ class TransaksiController extends Controller
             ->where('jumlah', '>', 0)
             ->orderBy('exp_date', 'asc')
             ->get()
-            ->map(function ($stok) {
+            ->map(function ($stok) use ($gudang) {
                 $obat = $stok->masterObat;
+                $hargaSatuan = $this->resolveBatchHarga($gudang->id, (int) $stok->master_obat_id, (string) $stok->no_batch, $stok);
 
                 return [
                     'stok_id' => $stok->id,
@@ -371,7 +468,7 @@ class TransaksiController extends Controller
                     'exp_date_formatted' => $stok->exp_date ? $stok->exp_date->format('d/m/Y') : '-',
                     'jumlah' => (int) $stok->jumlah,
                     'satuan' => $stok->satuan ?: ($obat->satuan ?? 'Pcs'),
-                    'harga_satuan' => (float) ($stok->harga_satuan > 0 ? $stok->harga_satuan : ($obat->harga ?? 0)),
+                    'harga_satuan' => $hargaSatuan,
                 ];
             });
 
@@ -507,16 +604,14 @@ class TransaksiController extends Controller
             'no_batch.*' => 'required|string',
             'jumlah' => 'required|array|min:1',
             'jumlah.*' => 'required|integer|min:1',
-            'harga_satuan' => 'required|array|min:1',
-            'harga_satuan.*' => 'required|numeric|min:0',
+            'harga_satuan' => 'nullable|array',
+            'harga_satuan.*' => 'nullable|numeric|min:0',
         ], [
             'master_obat_id.required' => 'Minimal satu item harus ditambahkan.',
             'master_obat_id.*.required' => 'Item obat/logistik wajib dipilih.',
             'no_batch.*.required' => 'Nomor batch wajib diisi untuk setiap item.',
             'jumlah.*.required' => 'Jumlah barang keluar wajib diisi.',
             'jumlah.*.min' => 'Jumlah barang keluar minimal 1.',
-            'harga_satuan.*.required' => 'Harga satuan wajib diisi.',
-            'harga_satuan.*.min' => 'Harga satuan minimal 0.',
         ]);
 
         // Verifikasi ketersediaan stok di gudang dan batch sebelum transaksi
@@ -545,6 +640,7 @@ class TransaksiController extends Controller
                     'sisa_stok' => (int) $stok->jumlah,
                     'requested_total' => 0,
                     'exp_date' => $stok->exp_date,
+                    'harga_satuan' => $this->resolveBatchHarga((int) $request->gudang_id, (int) $obatId, $batch, $stok),
                     'stok_model' => $stok,
                 ];
             }
@@ -580,6 +676,7 @@ class TransaksiController extends Controller
                 $batch = trim($request->no_batch[$index]);
                 $key = $obatId.'__'.$batch;
                 $expDate = $groupedRequests[$key]['exp_date'] ?? null;
+                $hargaSatuan = $groupedRequests[$key]['harga_satuan'] ?? 0;
 
                 DetailTransaksi::create([
                     'transaksi_id' => $transaksi->id,
@@ -587,7 +684,7 @@ class TransaksiController extends Controller
                     'no_batch' => $batch,
                     'exp_date' => $expDate,
                     'jumlah' => $request->jumlah[$index],
-                    'harga_satuan' => $request->harga_satuan[$index],
+                    'harga_satuan' => $hargaSatuan,
                 ]);
             }
 
@@ -824,7 +921,7 @@ class TransaksiController extends Controller
                     'sisa_stok' => (int) $stok->jumlah,
                     'requested_total' => 0,
                     'exp_date' => $stok->exp_date,
-                    'harga_satuan' => $stok->harga_satuan,
+                    'harga_satuan' => $this->resolveBatchHarga((int) $request->gudang_asal_id, (int) $obatId, $batch, $stok),
                 ];
             }
             $groupedRequests[$key]['requested_total'] += $qty;

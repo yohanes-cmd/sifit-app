@@ -310,8 +310,9 @@
         <td>
             <div class="input-group">
                 <span class="input-group-text px-1">Rp</span>
-                <input type="number" class="form-control input-harga" name="harga_satuan[]" min="0" placeholder="0" required oninput="onHargaChange(this)">
+                <input type="number" class="form-control bg-light input-harga" name="harga_satuan[]" min="0" value="0" readonly required title="Harga otomatis mengikuti harga batch dari Pemasukan">
             </div>
+            <div class="small text-muted mt-1" style="font-size: 10.5px;">Otomatis per batch</div>
         </td>
         <td>
             <input type="text" class="form-control bg-light text-end input-subtotal" readonly value="Rp 0">
@@ -497,7 +498,7 @@
             onBatchSelect(selectBatch);
         } else {
             if (inputSatuan) inputSatuan.value = batches[0]?.satuan || '';
-            if (inputHarga) inputHarga.value = batches[0]?.harga_satuan || 0;
+            if (inputHarga) inputHarga.value = '0';
             if (stockFeedback) stockFeedback.innerHTML = '';
         }
 

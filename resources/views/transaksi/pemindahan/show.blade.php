@@ -66,39 +66,57 @@
                             <thead class="table-light">
                                 <tr>
                                     <th style="width: 50px;">No</th>
-                                    <th>Kode Obat</th>
+                                    <th>Kode Obat / Logistik</th>
                                     <th>Nama Obat / Logistik</th>
-                                    <th>Satuan</th>
-                                    <th>Nomor Batch</th>
+                                    <th>Satuan Terkecil</th>
+                                    <th>No. Batch / No. Lot</th>
+                                    <th>Expired Date</th>
                                     <th class="text-end">Jumlah (Qty)</th>
+                                    <th class="text-end">Harga Satuan (Rp)</th>
+                                    <th class="text-end">Total Harga (Rp)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($transaksi->detailTransaksis as $detail)
-                                <tr>
-                                    <td>{{ $loop->iteration }}</td>
-                                    <td><span class="badge bg-light text-dark border">{{ $detail->masterObat->kode_obat ?? '-' }}</span></td>
-                                    <td class="fw-semibold">{{ $detail->masterObat->nama_obat ?? '-' }}</td>
-                                    <td>{{ $detail->masterObat->satuan ?? '-' }}</td>
-                                    <td>
-                                        <code>{{ $detail->no_batch }}</code>
-                                        @if($detail->masterObat && $detail->masterObat->kategori === 'Logistik' && $detail->masterObat->kode_kemkes)
-                                            <div class="text-muted small" style="font-size: 11px;"><i class="las la-tag me-1"></i>Kemkes: {{ $detail->masterObat->kode_kemkes }}</div>
-                                        @endif
-                                    </td>
-                                    <td class="text-end fw-bold text-primary">{{ number_format($detail->jumlah) }}</td>
-                                </tr>
+                                    @php
+                                        $hargaSatuan = (float) ($detail->harga_satuan ?? 0);
+                                        $rowTotal = $detail->jumlah * $hargaSatuan;
+                                        $satuan = $detail->masterObat->satuan ?? 'Pcs';
+                                    @endphp
+                                    <tr>
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td><span class="badge bg-light text-dark border">{{ $detail->masterObat->kode_obat ?? '-' }}</span></td>
+                                        <td class="fw-semibold">{{ $detail->masterObat->nama_obat ?? '-' }}</td>
+                                        <td>{{ $satuan }}</td>
+                                        <td>
+                                            <code>{{ $detail->no_batch }}</code>
+                                            @if($detail->masterObat && $detail->masterObat->kategori === 'Logistik' && $detail->masterObat->kode_kemkes)
+                                                <div class="text-muted small" style="font-size: 11px;"><i class="las la-tag me-1"></i>Kemkes: {{ $detail->masterObat->kode_kemkes }}</div>
+                                            @endif
+                                        </td>
+                                        <td>{{ $detail->exp_date ? \Carbon\Carbon::parse($detail->exp_date)->format('d/m/Y') : '-' }}</td>
+                                        <td class="text-end fw-bold text-primary">{{ number_format($detail->jumlah, 0, ',', '.') }}</td>
+                                        <td class="text-end">
+                                            Rp {{ number_format($hargaSatuan, 0, ',', '.') }}
+                                            <div class="text-muted" style="font-size: 10.5px;">per {{ $satuan }}</div>
+                                        </td>
+                                        <td class="text-end fw-bold text-success">Rp {{ number_format($rowTotal, 0, ',', '.') }}</td>
+                                    </tr>
                                 @empty
-                                <tr>
-                                    <td colspan="6" class="text-center py-3 text-muted">Tidak ada detail item pada transaksi ini.</td>
-                                </tr>
+                                    <tr>
+                                        <td colspan="9" class="text-center py-3 text-muted">Tidak ada detail item pada transaksi ini.</td>
+                                    </tr>
                                 @endforelse
                             </tbody>
-                            <tfoot>
+                            <tfoot class="table-light">
                                 <tr>
-                                    <th colspan="5" class="text-end fw-bold">Total Item:</th>
+                                    <th colspan="6" class="text-end fw-bold">Total Item &amp; Nilai Pemindahan:</th>
                                     <th class="text-end fw-bold text-primary">
-                                        {{ number_format($transaksi->detailTransaksis->sum('jumlah')) }}
+                                        {{ number_format($transaksi->detailTransaksis->sum('jumlah'), 0, ',', '.') }}
+                                    </th>
+                                    <th class="text-end text-muted small">Total Nilai:</th>
+                                    <th class="text-end fw-bold text-success fs-6">
+                                        Rp {{ number_format($transaksi->subtotal_items, 0, ',', '.') }}
                                     </th>
                                 </tr>
                             </tfoot>

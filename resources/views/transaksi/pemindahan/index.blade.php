@@ -72,6 +72,9 @@
                                         <th>Catatan</th>
                                     @endif
                                     <th class="text-center">Total Item</th>
+                                    @if(!$isOpd)
+                                        <th class="text-end">Total Nilai (Rp)</th>
+                                    @endif
                                     <th style="width: 120px;" class="text-center">Aksi</th>
                                 </tr>
                             </thead>
@@ -107,6 +110,11 @@
                                     <td class="text-center">
                                         <span class="badge bg-primary rounded-pill">{{ $item->detail_transaksis_count ?? $item->detailTransaksis->count() }} Jenis</span>
                                     </td>
+                                    @if(!$isOpd)
+                                        <td class="text-end fw-bold text-success">
+                                            Rp {{ number_format($item->subtotal_items, 0, ',', '.') }}
+                                        </td>
+                                    @endif
 
                                     <td class="text-center">
                                         <div class="btn-group btn-group-sm" role="group">
@@ -123,7 +131,7 @@
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="{{ $isOpd ? 6 : 8 }}" class="text-center py-5 text-muted">
+                                    <td colspan="{{ $isOpd ? 6 : 9 }}" class="text-center py-5 text-muted">
                                         <i class="las la-inbox la-3x d-block mb-2 text-secondary"></i>
                                         Belum ada data transaksi pemindahan / mutasi obat.
                                     </td>

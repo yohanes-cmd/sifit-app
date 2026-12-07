@@ -93,6 +93,7 @@ class StokObatController extends Controller
                 'new_nama_obat' => 'required|string|max:255',
                 'new_kode_obat' => 'required|string|max:100|unique:master_obats,kode_obat',
                 'new_kode_kemkes' => 'nullable|string|max:100',
+                'new_no_batch' => 'nullable|string|max:100',
                 'new_batch_obat' => 'nullable|string|max:100',
                 'new_kategori' => 'required|in:Obat,Logistik',
                 'new_satuan' => 'nullable|string|max:50',
@@ -142,13 +143,16 @@ class StokObatController extends Controller
                 }
 
                 // Regulasi Resep Dokter untuk Obat Keras
-                $isKeras = $request->input('new_golongan_obat') === 'Obat Keras' || $request->boolean('new_requires_prescription');
-                $kodeKemkesOrBatch = $request->new_batch_obat ?? $request->new_kode_kemkes;
+                $isKeras = ($request->input('new_kategori') ?? 'Obat') === 'Obat'
+                    && ($request->input('new_golongan_obat') === 'Obat Keras' || $request->boolean('new_requires_prescription'));
+                $newNoBatch = $request->input('new_no_batch') ?: $request->input('new_batch_obat') ?: $request->input('no_batch');
+                $newKodeKemkes = $request->input('new_kategori') === 'Logistik' ? $request->input('new_kode_kemkes') : null;
 
                 $master = MasterObat::create([
                     'kode_obat' => $request->new_kode_obat,
                     'nama_obat' => $request->new_nama_obat,
-                    'kode_kemkes' => $kodeKemkesOrBatch,
+                    'no_batch' => $newNoBatch,
+                    'kode_kemkes' => $newKodeKemkes,
                     'kategori' => $request->new_kategori ?? 'Obat',
                     'satuan' => $request->new_satuan ?: 'Pcs',
                     'harga' => $request->new_harga ?: ($request->harga_satuan ?: 0),

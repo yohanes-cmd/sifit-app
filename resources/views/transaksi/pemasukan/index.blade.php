@@ -106,7 +106,12 @@
                                         </th>
                                         @endif
                                         <th style="width: 50px;" class="text-center">No</th>
-                                        <th>Tanggal Penerimaan</th>
+                                        @if($isOpd)
+                                            <th>Tanggal Penerimaan</th>
+                                        @else
+                                            <th>Tgl SBBK</th>
+                                            <th>Tgl Diterima</th>
+                                        @endif
                                         <th>Nomor Surat / SBBK</th>
                                         @if($isOpd)
                                             <th>Sumber Pengirim</th>
@@ -116,6 +121,9 @@
                                             <th>Gudang Penerima</th>
                                         @endif
                                         <th class="text-center">Total Item</th>
+                                        @if(!$isOpd)
+                                            <th class="text-end">Total Harga (Rp)</th>
+                                        @endif
                                         <th>Catatan</th>
                                         <th style="width: 140px;" class="text-center">Aksi</th>
                                     </tr>
@@ -129,7 +137,12 @@
                                         </td>
                                         @endif
                                         <td class="text-center">{{ $loop->iteration + ($transaksis->currentPage() - 1) * $transaksis->perPage() }}</td>
-                                        <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('d/m/Y') }}</td>
+                                        @if($isOpd)
+                                            <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('d/m/Y') }}</td>
+                                        @else
+                                            <td>{{ \Carbon\Carbon::parse($item->tgl_sbbk ?? $item->tanggal)->format('d/m/Y') }}</td>
+                                            <td>{{ \Carbon\Carbon::parse($item->tgl_diterima ?? $item->tanggal)->format('d/m/Y') }}</td>
+                                        @endif
                                         <td>
                                             <a href="{{ route('pemasukan.show', $item->id) }}" class="fw-semibold text-primary">
                                                 {{ $item->nomor_surat }}
@@ -171,6 +184,11 @@
                                         <td class="text-center">
                                             <span class="badge bg-primary rounded-pill">{{ $item->detail_transaksis_count ?? $item->detailTransaksis->count() }} Jenis</span>
                                         </td>
+                                        @if(!$isOpd)
+                                            <td class="text-end fw-bold text-success">
+                                                Rp {{ number_format($item->subtotal_items, 0, ',', '.') }}
+                                            </td>
+                                        @endif
                                         <td>{{ Str::limit($item->catatan ?? '-', 35) }}</td>
                                         <td class="text-center">
                                             <div class="btn-group btn-group-sm" role="group">
@@ -193,7 +211,7 @@
                                     </tr>
                                     @empty
                                     <tr>
-                                        <td colspan="{{ $isOpd ? 8 : 9 }}" class="text-center py-5 text-muted">
+                                        <td colspan="{{ $isOpd ? 8 : 11 }}" class="text-center py-5 text-muted">
                                             <i class="las la-truck-loading la-3x d-block mb-2 text-secondary"></i>
                                             Belum ada data barang masuk / pemasukan obat.
                                         </td>

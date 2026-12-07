@@ -10,16 +10,23 @@ use Maatwebsite\Excel\Concerns\WithMapping;
 
 class MasterObatExport implements FromCollection, WithHeadings, WithMapping
 {
-    public function __construct(public ?string $search = null) {}
+    public function __construct(public ?string $search = null, public ?string $kategori = null) {}
 
     public function collection(): Collection
     {
         $query = MasterObat::latest();
 
+        if ($this->kategori === 'Logistik') {
+            $query->where('kategori', 'Logistik');
+        } elseif ($this->kategori === 'Obat') {
+            $query->where('kategori', '!=', 'Logistik');
+        }
+
         if (! empty($this->search)) {
             $query->where(function ($q) {
                 $q->where('kode_obat', 'like', "%{$this->search}%")
                     ->orWhere('nama_obat', 'like', "%{$this->search}%")
+                    ->orWhere('no_batch', 'like', "%{$this->search}%")
                     ->orWhere('kode_kemkes', 'like', "%{$this->search}%")
                     ->orWhere('kategori', 'like', "%{$this->search}%");
             });
@@ -32,12 +39,12 @@ class MasterObatExport implements FromCollection, WithHeadings, WithMapping
     {
         return [
             'No',
-            'Kode Obat/Logistik',
+            'Kode Barang',
             'Nama Obat/Logistik',
-            'Batch Obat / Kode Kemkes',
+            'No. Batch / No. Lot',
+            'Kode Kemkes',
             'Kategori (Jenis)',
             'Satuan',
-            'Harga (Rp)',
             'Status',
         ];
     }
@@ -50,10 +57,10 @@ class MasterObatExport implements FromCollection, WithHeadings, WithMapping
             $no++,
             $item->kode_obat,
             $item->nama_obat,
+            $item->no_batch ?? '-',
             $item->kode_kemkes ?? '-',
             $item->kategori,
             $item->satuan ?? 'Pcs',
-            $item->harga ?? 0,
             $item->status ?? 'published',
         ];
     }

@@ -16,34 +16,82 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class MasterObatController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display a listing of Master Obat.
      */
     public function index(Request $request): View
+    {
+        $kategoriMode = $request->get('kategori', 'Obat');
+        if (! in_array($kategoriMode, ['Obat', 'Logistik', 'all'], true)) {
+            $kategoriMode = 'Obat';
+        }
+
+        return $this->renderIndex($request, $kategoriMode);
+    }
+
+    /**
+     * Display a listing of Master Logistik.
+     */
+    public function indexLogistik(Request $request): View
+    {
+        return $this->renderIndex($request, 'Logistik');
+    }
+
+    /**
+     * Shared listing logic for Master Obat and Master Logistik.
+     */
+    private function renderIndex(Request $request, string $kategoriMode): View
     {
         $search = $request->get('search');
 
         $query = MasterObat::withSum('stokObats as total_stok', 'jumlah')->latest();
 
+        if ($kategoriMode === 'Logistik') {
+            $query->where('kategori', 'Logistik');
+        } elseif ($kategoriMode === 'Obat') {
+            $query->where('kategori', '!=', 'Logistik');
+        }
+
         if (! empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('kode_obat', 'like', "%{$search}%")
                     ->orWhere('nama_obat', 'like', "%{$search}%")
+                    ->orWhere('no_batch', 'like', "%{$search}%")
                     ->orWhere('kode_kemkes', 'like', "%{$search}%")
                     ->orWhere('kategori', 'like', "%{$search}%");
             });
         }
 
         $masterObats = $query->paginate(15)->withQueryString();
+        $totalObat = MasterObat::where('kategori', '!=', 'Logistik')->count();
+        $totalLogistik = MasterObat::where('kategori', 'Logistik')->count();
 
-        return view('master-obat.index', compact('masterObats'));
+        return view('master-obat.index', compact('masterObats', 'kategoriMode', 'totalObat', 'totalLogistik'));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Show the form for creating a new Master Obat.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
-        // Generate automatic sequential kode obat (5 digits, e.g. 07197 or 00001)
+        $kategoriMode = $request->get('kategori') === 'Logistik' ? 'Logistik' : 'Obat';
+
+        return $this->renderCreate($kategoriMode);
+    }
+
+    /**
+     * Show the form for creating a new Master Logistik.
+     */
+    public function createLogistik(): View
+    {
+        return $this->renderCreate('Logistik');
+    }
+
+    /**
+     * Shared create form renderer.
+     */
+    private function renderCreate(string $kategoriMode): View
+    {
+        // Generate automatic sequential kode obat/logistik (5 digits, e.g. 07197 or 00001)
         $latest = MasterObat::whereRaw('kode_obat REGEXP "^[0-9]+$"')->orderByRaw('CAST(kode_obat AS UNSIGNED) DESC')->first();
         if ($latest && is_numeric($latest->kode_obat)) {
             $nextCode = sprintf('%05d', (int) $latest->kode_obat + 1);
@@ -63,12 +111,14 @@ class MasterObatController extends Controller
 
             if (in_array('farmasi', $roles) || str_contains($userOpd, 'farmasi')) {
                 $isFarmasiOnly = true;
+                $kategoriMode = 'Obat';
             } elseif (in_array('logistik', $roles) || str_contains($userOpd, 'logistik')) {
                 $isLogistikOnly = true;
+                $kategoriMode = 'Logistik';
             }
         }
 
-        return view('master-obat.create', compact('nextCode', 'isFarmasiOnly', 'isLogistikOnly'));
+        return view('master-obat.create', compact('nextCode', 'isFarmasiOnly', 'isLogistikOnly', 'kategoriMode'));
     }
 
     /**
@@ -79,6 +129,7 @@ class MasterObatController extends Controller
         $validated = $request->validate([
             'kode_obat' => 'required|string|max:100|unique:master_obats,kode_obat',
             'nama_obat' => 'required|string|max:255',
+            'no_batch' => 'nullable|string|max:100',
             'kode_kemkes' => 'nullable|string|max:100',
             'batch_obat' => 'nullable|string|max:100',
             'kategori' => 'required|in:Obat,Logistik',
@@ -95,14 +146,16 @@ class MasterObatController extends Controller
         ]);
 
         $validated['slug'] = Str::slug($validated['nama_obat']).'-'.time();
-        $validated['kode_kemkes'] = $request->input('kode_kemkes') ?: $request->input('batch_obat');
+        $validated['no_batch'] = $request->input('no_batch') ?: $request->input('batch_obat');
+        $validated['kode_kemkes'] = $validated['kategori'] === 'Logistik' ? $request->input('kode_kemkes') : null;
         unset($validated['batch_obat']);
         $validated['satuan'] = $validated['satuan'] ?? 'Pcs';
         $validated['harga'] = $validated['harga'] ?? 0;
         $validated['status'] = $validated['status'] ?? 'published';
 
         // Regulasi Kefarmasian: Jika jenis Obat Keras dipilih, mutlak wajib resep dokter
-        $isKeras = $request->input('golongan_obat') === 'Obat Keras' || $request->boolean('requires_prescription');
+        $isKeras = $validated['kategori'] === 'Obat'
+            && ($request->input('golongan_obat') === 'Obat Keras' || $request->boolean('requires_prescription'));
         $validated['requires_prescription'] = $isKeras;
 
         if ($request->hasFile('gambar')) {
@@ -112,9 +165,12 @@ class MasterObatController extends Controller
             $validated['gambar'] = 'uploads/master_obat/'.$filename;
         }
 
-        MasterObat::create($validated);
+        $created = MasterObat::create($validated);
 
-        return redirect()->route('master-obat.index')->with('success', 'Master Obat/Logistik berhasil ditambahkan ke katalog!');
+        $redirectRoute = $created->kategori === 'Logistik' ? 'master-logistik.index' : 'master-obat.index';
+        $label = $created->kategori === 'Logistik' ? 'Master Logistik' : 'Master Obat';
+
+        return redirect()->route($redirectRoute)->with('success', "{$label} berhasil ditambahkan ke katalog!");
     }
 
     /**
@@ -160,6 +216,7 @@ class MasterObatController extends Controller
         $validated = $request->validate([
             'kode_obat' => 'required|string|max:100|unique:master_obats,kode_obat,'.$id,
             'nama_obat' => 'required|string|max:255',
+            'no_batch' => 'nullable|string|max:100',
             'kode_kemkes' => 'nullable|string|max:100',
             'batch_obat' => 'nullable|string|max:100',
             'kategori' => 'required|in:Obat,Logistik',
@@ -176,14 +233,16 @@ class MasterObatController extends Controller
         ]);
 
         $validated['slug'] = Str::slug($validated['nama_obat']).'-'.time();
-        $validated['kode_kemkes'] = $request->input('kode_kemkes') ?: $request->input('batch_obat');
+        $validated['no_batch'] = $request->input('no_batch') ?: $request->input('batch_obat');
+        $validated['kode_kemkes'] = $validated['kategori'] === 'Logistik' ? $request->input('kode_kemkes') : null;
         unset($validated['batch_obat']);
         $validated['satuan'] = $validated['satuan'] ?? $masterObat->satuan ?? 'Pcs';
         $validated['harga'] = $validated['harga'] ?? $masterObat->harga ?? 0;
         $validated['status'] = $validated['status'] ?? $masterObat->status ?? 'published';
 
         // Regulasi Kefarmasian: Jika jenis Obat Keras dipilih, mutlak wajib resep dokter
-        $isKeras = $request->input('golongan_obat') === 'Obat Keras' || $request->boolean('requires_prescription');
+        $isKeras = $validated['kategori'] === 'Obat'
+            && ($request->input('golongan_obat') === 'Obat Keras' || $request->boolean('requires_prescription'));
         $validated['requires_prescription'] = $isKeras;
 
         if ($request->hasFile('gambar')) {
@@ -199,7 +258,10 @@ class MasterObatController extends Controller
 
         $masterObat->update($validated);
 
-        return redirect()->route('master-obat.index')->with('success', 'Data Master Obat/Logistik berhasil diperbarui!');
+        $redirectRoute = $masterObat->kategori === 'Logistik' ? 'master-logistik.index' : 'master-obat.index';
+        $label = $masterObat->kategori === 'Logistik' ? 'Master Logistik' : 'Master Obat';
+
+        return redirect()->route($redirectRoute)->with('success', "Data {$label} berhasil diperbarui!");
     }
 
     /**
@@ -208,6 +270,7 @@ class MasterObatController extends Controller
     public function destroy(int $id): RedirectResponse
     {
         $masterObat = MasterObat::findOrFail($id);
+        $isLogistik = $masterObat->kategori === 'Logistik';
 
         if ($masterObat->gambar && file_exists(public_path($masterObat->gambar))) {
             @unlink(public_path($masterObat->gambar));
@@ -215,49 +278,96 @@ class MasterObatController extends Controller
 
         $masterObat->delete();
 
-        return redirect()->route('master-obat.index')->with('success', 'Data Master Obat/Logistik berhasil dihapus.');
+        $redirectRoute = $isLogistik ? 'master-logistik.index' : 'master-obat.index';
+
+        return redirect()->route($redirectRoute)->with('success', 'Data Master '.($isLogistik ? 'Logistik' : 'Obat').' berhasil dihapus.');
     }
 
     /**
-     * Export to Excel.
+     * Export Master Obat to Excel.
      */
     public function exportExcel(Request $request): BinaryFileResponse
     {
         $search = $request->get('search');
+        $kategori = $request->get('kategori', 'Obat');
 
-        return Excel::download(new MasterObatExport($search), 'Master_Obat_Logistik_'.date('Y-m-d').'.xlsx');
+        return Excel::download(new MasterObatExport($search, $kategori), 'Master_'.$kategori.'_'.date('Y-m-d').'.xlsx');
     }
 
     /**
-     * Export to CSV.
+     * Export Master Logistik to Excel.
+     */
+    public function exportExcelLogistik(Request $request): BinaryFileResponse
+    {
+        $search = $request->get('search');
+
+        return Excel::download(new MasterObatExport($search, 'Logistik'), 'Master_Logistik_'.date('Y-m-d').'.xlsx');
+    }
+
+    /**
+     * Export Master Obat to CSV.
      */
     public function exportCsv(Request $request): BinaryFileResponse
     {
         $search = $request->get('search');
+        $kategori = $request->get('kategori', 'Obat');
 
-        return Excel::download(new MasterObatExport($search), 'Master_Obat_Logistik_'.date('Y-m-d').'.csv', \Maatwebsite\Excel\Excel::CSV);
+        return Excel::download(new MasterObatExport($search, $kategori), 'Master_'.$kategori.'_'.date('Y-m-d').'.csv', \Maatwebsite\Excel\Excel::CSV);
     }
 
     /**
-     * Print View
+     * Export Master Logistik to CSV.
+     */
+    public function exportCsvLogistik(Request $request): BinaryFileResponse
+    {
+        $search = $request->get('search');
+
+        return Excel::download(new MasterObatExport($search, 'Logistik'), 'Master_Logistik_'.date('Y-m-d').'.csv', \Maatwebsite\Excel\Excel::CSV);
+    }
+
+    /**
+     * Print View for Master Obat.
      */
     public function print(Request $request): View
     {
+        return $this->renderPrint($request, $request->get('kategori', 'Obat'));
+    }
+
+    /**
+     * Print View for Master Logistik.
+     */
+    public function printLogistik(Request $request): View
+    {
+        return $this->renderPrint($request, 'Logistik');
+    }
+
+    /**
+     * Shared print renderer.
+     */
+    private function renderPrint(Request $request, string $kategoriMode): View
+    {
         $search = $request->get('search');
         $query = MasterObat::latest();
+
+        if ($kategoriMode === 'Logistik') {
+            $query->where('kategori', 'Logistik');
+        } elseif ($kategoriMode === 'Obat') {
+            $query->where('kategori', '!=', 'Logistik');
+        }
 
         if (! empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('kode_obat', 'like', "%{$search}%")
                     ->orWhere('nama_obat', 'like', "%{$search}%")
+                    ->orWhere('no_batch', 'like', "%{$search}%")
                     ->orWhere('kode_kemkes', 'like', "%{$search}%")
                     ->orWhere('kategori', 'like', "%{$search}%");
             });
         }
 
-        $masterObats = $query->get(); // Get all without pagination
+        $masterObats = $query->get();
 
-        return view('master-obat.print', compact('masterObats'));
+        return view('master-obat.print', compact('masterObats', 'kategoriMode'));
     }
 
     /**

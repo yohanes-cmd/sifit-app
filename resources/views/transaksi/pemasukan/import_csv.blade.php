@@ -70,14 +70,16 @@
                                     </tr>
                                 </thead>
                                 <tbody class="small">
-                                    <tr><td><code>nomor_surat</code></td><td>Nomor surat / dokumen pemasukan</td><td><span class="badge bg-danger">Ya</span></td><td>SURAT-001</td></tr>
-                                    <tr><td><code>tanggal</code></td><td>Tanggal transaksi (YYYY-MM-DD)</td><td><span class="badge bg-danger">Ya</span></td><td>{{ date('Y-m-d') }}</td></tr>
+                                    <tr><td><code>nomor_surat</code></td><td>Nomor surat / dokumen SBBK pemasukan</td><td><span class="badge bg-danger">Ya</span></td><td>SURAT-001</td></tr>
+                                    <tr><td><code>tgl_sbbk</code></td><td>Tanggal SBBK / surat (YYYY-MM-DD)</td><td><span class="badge bg-danger">Ya</span></td><td>{{ date('Y-m-d') }}</td></tr>
+                                    <tr><td><code>tgl_diterima</code></td><td>Tanggal barang diterima (YYYY-MM-DD)</td><td><span class="badge bg-danger">Ya</span></td><td>{{ date('Y-m-d') }}</td></tr>
                                     <tr><td><code>gudang_id</code></td><td>ID Gudang penerima</td><td><span class="badge bg-danger">Ya</span></td><td>1</td></tr>
                                     <tr><td><code>pemasok_id</code></td><td>ID Pemasok / sumber barang</td><td><span class="badge bg-secondary">Opsional</span></td><td>1</td></tr>
-                                    <tr><td><code>kode_obat</code></td><td>Kode obat dari Master Obat</td><td><span class="badge bg-danger">Ya</span></td><td>OBT-001</td></tr>
-                                    <tr><td><code>no_batch</code></td><td>Nomor batch barang</td><td><span class="badge bg-danger">Ya</span></td><td>BATCH-001</td></tr>
+                                    <tr><td><code>kode_obat</code></td><td>Kode barang dari Master Obat / Logistik</td><td><span class="badge bg-danger">Ya</span></td><td>OBT-001</td></tr>
+                                    <tr><td><code>no_batch</code></td><td>No. Batch / No. Lot barang</td><td><span class="badge bg-danger">Ya</span></td><td>BATCH-001</td></tr>
                                     <tr><td><code>exp_date</code></td><td>Tanggal kadaluarsa (YYYY-MM-DD)</td><td><span class="badge bg-danger">Ya</span></td><td>{{ date('Y') }}-12-31</td></tr>
-                                    <tr><td><code>jumlah</code></td><td>Jumlah/kuantitas barang</td><td><span class="badge bg-danger">Ya</span></td><td>100</td></tr>
+                                    <tr><td><code>jumlah</code></td><td>Jumlah/kuantitas barang (pcs/satuan terkecil)</td><td><span class="badge bg-danger">Ya</span></td><td>100</td></tr>
+                                    <tr><td><code>harga_satuan</code></td><td>Harga per pcs (satuan terkecil) per batch</td><td><span class="badge bg-danger">Ya</span></td><td>1500</td></tr>
                                     <tr><td><code>catatan</code></td><td>Keterangan tambahan</td><td><span class="badge bg-secondary">Opsional</span></td><td>Pengadaan APBD</td></tr>
                                 </tbody>
                             </table>

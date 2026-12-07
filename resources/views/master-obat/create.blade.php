@@ -1,6 +1,12 @@
+@php
+    $defaultKategori = old('kategori', $kategoriMode ?? ($isLogistikOnly ? 'Logistik' : 'Obat'));
+    $isLogistikPage = $defaultKategori === 'Logistik';
+    $backRoute = $isLogistikPage ? route('master-logistik.index') : route('master-obat.index');
+    $masterLabel = $isLogistikPage ? 'Master Logistik' : 'Master Obat';
+@endphp
 @extends('layouts.app')
 
-@section('title', 'Tambah Master Obat/Logistik - SIFIT')
+@section('title', 'Tambah ' . $masterLabel . ' - SIFIT')
 
 @push('css')
 <style>
@@ -74,15 +80,15 @@
             <div class="page-title-box">
                 <div class="row">
                     <div class="col">
-                        <h4 class="page-title">Master Obat/Logistik</h4>
+                        <h4 class="page-title">{{ $masterLabel }}</h4>
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                            <li class="breadcrumb-item"><a href="{{ route('master-obat.index') }}">Master Obat/Logistik</a></li>
+                            <li class="breadcrumb-item"><a href="{{ $backRoute }}">{{ $masterLabel }}</a></li>
                             <li class="breadcrumb-item active">Tambah Baru</li>
                         </ol>
                     </div>
                     <div class="col-auto align-self-center">
-                        <a href="{{ route('master-obat.index') }}" class="btn btn-sm btn-outline-secondary">
+                        <a href="{{ $backRoute }}" class="btn btn-sm btn-outline-secondary">
                             <i class="las la-arrow-left me-1"></i> Kembali ke Daftar
                         </a>
                     </div>
@@ -121,12 +127,12 @@
                         @csrf
 
                         {{-- Hidden Input Kategori --}}
-                        <input type="hidden" name="kategori" id="inputKategori" value="{{ old('kategori', $isLogistikOnly ? 'Logistik' : 'Obat') }}">
+                        <input type="hidden" name="kategori" id="inputKategori" value="{{ $defaultKategori }}">
 
                         {{-- 1. Kode Obat/Logistik (Auto generated / sequential) --}}
                         <div class="mb-3 row align-items-center">
                             <label for="kode_obat" class="col-sm-3 col-form-label form-label">
-                                Kode Obat/Logistik <span class="text-danger">*</span>
+                                Kode Barang <span class="text-danger">*</span>
                             </label>
                             <div class="col-sm-9">
                                 <input type="text" class="form-control @error('kode_obat') is-invalid @enderror" id="kode_obat" name="kode_obat" value="{{ old('kode_obat', $nextCode) }}" required placeholder="Contoh: 07197">
@@ -144,14 +150,25 @@
                             </div>
                         </div>
 
-                        {{-- 3. Batch Obat (Obat) / Kode Kemkes (Logistik) --}}
-                        <div class="mb-4 row align-items-center" id="wrapperBatchOrKemkes">
-                            <label for="kode_kemkes" class="col-sm-3 col-form-label form-label" id="labelBatchOrKemkes">
-                                Batch Obat
+                        {{-- 3. No. Batch / No. Lot (Obat & Logistik) --}}
+                        <div class="mb-3 row align-items-center">
+                            <label for="no_batch" class="col-sm-3 col-form-label form-label">
+                                No. Batch / No. Lot
                             </label>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control @error('kode_kemkes') is-invalid @enderror" id="kode_kemkes" name="kode_kemkes" value="{{ old('kode_kemkes') }}" placeholder="Contoh: BATCH-001, B1234">
-                                <small class="text-muted" id="helpBatchOrKemkes" style="font-size: 11px;">Nomor batch untuk identifikasi kelompok produksi obat.</small>
+                                <input type="text" class="form-control @error('no_batch') is-invalid @enderror" id="no_batch" name="no_batch" value="{{ old('no_batch') }}" placeholder="Contoh: BATCH-001 / LOT-2026-A">
+                                <small class="text-muted" style="font-size: 11px;">Nomor Batch (untuk Obat) atau Nomor Lot (untuk Logistik / Alkes).</small>
+                            </div>
+                        </div>
+
+                        {{-- 3b. Kode Kemkes (Khusus Logistik) --}}
+                        <div class="mb-4 row align-items-center" id="wrapperKodeKemkes" style="{{ $isLogistikPage ? '' : 'display: none;' }}">
+                            <label for="kode_kemkes" class="col-sm-3 col-form-label form-label">
+                                Kode Kemkes
+                            </label>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control @error('kode_kemkes') is-invalid @enderror" id="kode_kemkes" name="kode_kemkes" value="{{ old('kode_kemkes') }}" placeholder="Contoh: KRD, KN, KM (Opsional untuk pelaporan Kemkes)">
+                                <small class="text-muted" style="font-size: 11px;">Kode standarisasi Kementerian Kesehatan / KFA untuk barang logistik & alkes.</small>
                             </div>
                         </div>
 
@@ -163,19 +180,19 @@
                             <div class="col-sm-9">
                                 <div class="d-inline-flex gap-2" role="group">
                                     @if(!$isLogistikOnly)
-                                        <button type="button" class="btn-toggle-jenis {{ old('kategori', $isLogistikOnly ? 'Logistik' : 'Obat') == 'Obat' ? 'active-obat' : '' }}" id="btnPilihObat" onclick="selectJenis('Obat')">
+                                        <button type="button" class="btn-toggle-jenis {{ $defaultKategori == 'Obat' ? 'active-obat' : '' }}" id="btnPilihObat" onclick="selectJenis('Obat')">
                                             <i class="las la-capsules me-1"></i> OBAT
                                         </button>
                                     @endif
 
                                     @if(!$isFarmasiOnly)
-                                        <button type="button" class="btn-toggle-jenis {{ old('kategori', $isLogistikOnly ? 'Logistik' : 'Obat') == 'Logistik' ? 'active-logistik' : '' }}" id="btnPilihLogistik" onclick="selectJenis('Logistik')">
+                                        <button type="button" class="btn-toggle-jenis {{ $defaultKategori == 'Logistik' ? 'active-logistik' : '' }}" id="btnPilihLogistik" onclick="selectJenis('Logistik')">
                                             <i class="las la-boxes me-1"></i> LOGISTIK
                                         </button>
                                     @endif
                                 </div>
                                 <div class="text-muted mt-1" style="font-size: 11px;">
-                                    Pilih jenis untuk memisahkan antara obat farmasi dan logistik / alat kesehatan.
+                                    Pilih jenis untuk memisahkan data antara Master Obat dan Master Logistik.
                                 </div>
                             </div>
                         </div>
@@ -243,7 +260,7 @@
                                 <button type="submit" class="btn-sifit-submit">
                                     <i class="las la-plus-circle fs-16"></i> Tambah Obat/Logistik
                                 </button>
-                                <a href="{{ route('master-obat.index') }}" class="btn btn-outline-secondary ms-2" style="padding: 8px 18px; font-size: 13px; border-radius: 6px;">
+                                <a href="{{ $backRoute }}" class="btn btn-outline-secondary ms-2" style="padding: 8px 18px; font-size: 13px; border-radius: 6px;">
                                     Batal
                                 </a>
                             </div>
@@ -324,18 +341,9 @@
             }
         }
 
-        const labelBatchOrKemkes = document.getElementById('labelBatchOrKemkes');
-        const inputKodeKemkes = document.getElementById('kode_kemkes');
-        const helpBatchOrKemkes = document.getElementById('helpBatchOrKemkes');
-
-        if (jenis === 'Logistik') {
-            if (labelBatchOrKemkes) labelBatchOrKemkes.textContent = 'Kode Kemkes';
-            if (inputKodeKemkes) inputKodeKemkes.placeholder = 'Contoh: KRD, KN, KM (Opsional untuk pelaporan Kemkes)';
-            if (helpBatchOrKemkes) helpBatchOrKemkes.textContent = 'Kode standarisasi Kementerian Kesehatan / KFA untuk barang logistik & alkes.';
-        } else {
-            if (labelBatchOrKemkes) labelBatchOrKemkes.textContent = 'Batch Obat';
-            if (inputKodeKemkes) inputKodeKemkes.placeholder = 'Contoh: BATCH-001, B1234';
-            if (helpBatchOrKemkes) helpBatchOrKemkes.textContent = 'Nomor batch untuk identifikasi kelompok produksi obat.';
+        const wrapperKodeKemkes = document.getElementById('wrapperKodeKemkes');
+        if (wrapperKodeKemkes) {
+            wrapperKodeKemkes.style.display = (jenis === 'Logistik') ? 'flex' : 'none';
         }
     }
 

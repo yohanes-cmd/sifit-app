@@ -1,6 +1,15 @@
+@php
+    $isLogistikPage = ($kategoriMode ?? 'Obat') === 'Logistik';
+    $pageTitleLabel = $isLogistikPage ? 'Master Logistik' : 'Master Obat';
+    $indexRoute = $isLogistikPage ? route('master-logistik.index') : route('master-obat.index');
+    $createRoute = $isLogistikPage ? route('master-logistik.create') : route('master-obat.create');
+    $exportExcelRoute = $isLogistikPage ? route('master-logistik.export', ['search' => request('search')]) : route('master-obat.export', ['search' => request('search'), 'kategori' => $kategoriMode ?? 'Obat']);
+    $exportCsvRoute = $isLogistikPage ? route('master-logistik.export-csv', ['search' => request('search')]) : route('master-obat.export-csv', ['search' => request('search'), 'kategori' => $kategoriMode ?? 'Obat']);
+@endphp
+
 @extends('layouts.app')
 
-@section('title', 'Master Obat/Logistik - SIFIT')
+@section('title', $pageTitleLabel . ' - SIFIT')
 
 @push('css')
 <style>
@@ -61,15 +70,15 @@
             <div class="page-title-box">
                 <div class="row">
                     <div class="col">
-                        <h4 class="page-title">Master Obat/Logistik</h4>
+                        <h4 class="page-title">{{ $pageTitleLabel }}</h4>
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                            <li class="breadcrumb-item active">Master Obat/Logistik</li>
+                            <li class="breadcrumb-item active">{{ $pageTitleLabel }}</li>
                         </ol>
                     </div>
                     <div class="col-auto align-self-center">
-                        <a href="{{ route('master-obat.create') }}" class="btn-sifit-add">
-                            <i class="las la-plus-circle fs-16"></i> Tambah Obat/Logistik
+                        <a href="{{ $createRoute }}" class="btn-sifit-add">
+                            <i class="las la-plus-circle fs-16"></i> Tambah {{ $isLogistikPage ? 'Logistik' : 'Obat' }}
                         </a>
                     </div>
                 </div>
@@ -83,14 +92,32 @@
             <div class="card shadow-sm border-0">
                 <div class="card-body">
                     
-                    {{-- Judul & Deskripsi --}}
-                    <div class="mb-3">
-                        <h5 class="fw-bold mb-1" style="color: #115566;">
-                            <i class="las la-cubes me-1"></i> Data Master Obat & Logistik Farmasi
-                        </h5>
-                        <p class="text-muted small mb-0">
-                            Pusat kendali master data farmasi: Pantau master obat/alkes, standarisasi batch obat & kode Kemkes logistik, agregasi stok gudang pusat, serta regulasi permohonan distribusi bagi OPD dan fasilitas pelayanan kesehatan.
-                        </p>
+                    {{-- Judul & Deskripsi + Tab Pemisah Obat vs Logistik --}}
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h5 class="fw-bold mb-1" style="color: #115566;">
+                                <i class="las {{ $isLogistikPage ? 'la-boxes' : 'la-pills' }} me-1"></i> Data {{ $pageTitleLabel }}
+                            </h5>
+                            <p class="text-muted small mb-0">
+                                {{ $isLogistikPage
+                                    ? 'Katalog data master Logistik / Alkes dengan pencatatan No. Batch / No. Lot, Kode Kemkes, dan agregasi stok gudang pusat.'
+                                    : 'Katalog data master Obat Farmasi dengan pencatatan No. Batch / No. Lot, regulasi golongan obat, dan agregasi stok gudang pusat.' }}
+                            </p>
+                        </div>
+                        <ul class="nav nav-pills gap-2">
+                            <li class="nav-item">
+                                <a class="nav-link py-1 px-3 {{ !$isLogistikPage ? 'active' : 'bg-light text-dark border' }}" href="{{ route('master-obat.index') }}">
+                                    <i class="las la-capsules me-1"></i> Master Obat
+                                    <span class="badge {{ !$isLogistikPage ? 'bg-white text-primary' : 'bg-secondary text-white' }} ms-1">{{ $totalObat ?? 0 }}</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link py-1 px-3 {{ $isLogistikPage ? 'active' : 'bg-light text-dark border' }}" href="{{ route('master-logistik.index') }}">
+                                    <i class="las la-boxes me-1"></i> Master Logistik
+                                    <span class="badge {{ $isLogistikPage ? 'bg-white text-primary' : 'bg-secondary text-white' }} ms-1">{{ $totalLogistik ?? 0 }}</span>
+                                </a>
+                            </li>
+                        </ul>
                     </div>
 
                     {{-- Alert Messages --}}
@@ -107,10 +134,10 @@
                         
                         {{-- Export Buttons --}}
                         <div class="btn-group" role="group">
-                            <a href="{{ route('master-obat.export', ['search' => request('search')]) }}" class="btn btn-export-tool" title="Download Excel">
+                            <a href="{{ $exportExcelRoute }}" class="btn btn-export-tool" title="Download Excel">
                                 <i class="las la-file-excel text-success me-1"></i> Excel
                             </a>
-                            <a href="{{ route('master-obat.export-csv', ['search' => request('search')]) }}" class="btn btn-export-tool" title="Download CSV">
+                            <a href="{{ $exportCsvRoute }}" class="btn btn-export-tool" title="Download CSV">
                                 <i class="las la-file-csv text-primary me-1"></i> CSV
                             </a>
                             <button type="button" onclick="window.print()" class="btn btn-export-tool" title="Print Data">
@@ -120,12 +147,12 @@
 
                         {{-- Search Input --}}
                         <div>
-                            <form action="{{ route('master-obat.index') }}" method="GET" class="d-inline-flex">
+                            <form action="{{ $indexRoute }}" method="GET" class="d-inline-flex">
                                 <div class="input-group input-group-sm">
-                                    <input type="text" name="search" class="form-control" placeholder="Search..." value="{{ request('search') }}">
+                                    <input type="text" name="search" class="form-control" placeholder="Cari kode, nama, no. batch/lot..." value="{{ request('search') }}">
                                     <button class="btn btn-primary" type="submit"><i class="las la-search"></i></button>
                                     @if(request('search'))
-                                        <a href="{{ route('master-obat.index') }}" class="btn btn-outline-secondary" title="Reset"><i class="las la-times"></i></a>
+                                        <a href="{{ $indexRoute }}" class="btn btn-outline-secondary" title="Reset"><i class="las la-times"></i></a>
                                     @endif
                                 </div>
                             </form>
@@ -140,8 +167,8 @@
                                 <tr>
                                     <th style="width: 60px;" class="text-center">Foto</th>
                                     <th style="width: 140px;">Kode & Jenis</th>
-                                    <th>Nama Obat/Logistik & Regulasi</th>
-                                    <th style="width: 150px;">Batch / Kode Kemkes</th>
+                                    <th>{{ $isLogistikPage ? 'Nama Logistik / Alkes' : 'Nama Obat & Regulasi' }}</th>
+                                    <th style="width: 180px;">{{ $isLogistikPage ? 'No. Batch / Lot & Kemkes' : 'No. Batch / No. Lot' }}</th>
                                     <th class="text-center" style="width: 150px;">Stok Tersedia</th>
                                     <th class="text-center" style="width: 100px;">Aksi</th>
                                 </tr>
@@ -189,21 +216,23 @@
                                             @endif
                                         </td>
 
-                                        {{-- 4. Batch Obat (Obat) / Kode Kemkes (Logistik) --}}
+                                        {{-- 4. No. Batch / No. Lot & Kode Kemkes (Khusus Logistik) --}}
                                         <td>
-                                            @if($item->kode_kemkes)
-                                                @if($item->kategori === 'Logistik')
+                                            @if($item->no_batch)
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 font-monospace" title="No. Batch / No. Lot">
+                                                    <i class="las la-barcode me-1 text-primary"></i>{{ $item->no_batch }}
+                                                </span>
+                                                <div class="text-muted mt-1" style="font-size: 10px;">No. Batch / No. Lot</div>
+                                            @endif
+                                            @if($item->kategori === 'Logistik' && $item->kode_kemkes)
+                                                <div class="{{ $item->no_batch ? 'mt-1' : '' }}">
                                                     <span class="badge bg-secondary-subtle text-dark border px-2 py-1 font-monospace" title="Kode Kemkes Logistik">
                                                         <i class="las la-tag me-1 text-primary"></i>{{ $item->kode_kemkes }}
                                                     </span>
                                                     <div class="text-muted mt-1" style="font-size: 10px;">Kode Kemkes</div>
-                                                @else
-                                                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 font-monospace" title="Batch Obat">
-                                                        <i class="las la-barcode me-1 text-primary"></i>{{ $item->kode_kemkes }}
-                                                    </span>
-                                                    <div class="text-muted mt-1" style="font-size: 10px;">Batch Obat</div>
-                                                @endif
-                                            @else
+                                                </div>
+                                            @endif
+                                            @if(!$item->no_batch && !($item->kategori === 'Logistik' && $item->kode_kemkes))
                                                 <span class="text-muted small">-</span>
                                             @endif
                                         </td>

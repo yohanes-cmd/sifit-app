@@ -83,12 +83,18 @@ Route::middleware('auth')->group(function () {
     // Rute resource stok obat (mencakup index, create, store, edit, update, destroy)
     Route::resource('stok-obat', StokObatController::class);
 
-    // Rute untuk Master Obat
+    // Rute untuk Master Obat & Master Logistik (Terpisah)
     Route::get('/master-obat/export-excel', [MasterObatController::class, 'exportExcel'])->name('master-obat.export');
     Route::get('/master-obat/export-csv', [MasterObatController::class, 'exportCsv'])->name('master-obat.export-csv');
     Route::get('/master-obat/print', [MasterObatController::class, 'print'])->name('master-obat.print');
     Route::post('/master-obat/{id}/toggle-status', [MasterObatController::class, 'toggleStatus'])->name('master-obat.toggle-status');
     Route::resource('master-obat', MasterObatController::class);
+
+    Route::get('/master-logistik', [MasterObatController::class, 'indexLogistik'])->name('master-logistik.index');
+    Route::get('/master-logistik/create', [MasterObatController::class, 'createLogistik'])->name('master-logistik.create');
+    Route::get('/master-logistik/export-excel', [MasterObatController::class, 'exportExcelLogistik'])->name('master-logistik.export');
+    Route::get('/master-logistik/export-csv', [MasterObatController::class, 'exportCsvLogistik'])->name('master-logistik.export-csv');
+    Route::get('/master-logistik/print', [MasterObatController::class, 'printLogistik'])->name('master-logistik.print');
 
     // --- Rute khusus Permohonan Obat (OPD & Admin) ---
     Route::get('/permohonan/{permohonan}/print', [PermohonanController::class, 'print'])->name('permohonan.print');
