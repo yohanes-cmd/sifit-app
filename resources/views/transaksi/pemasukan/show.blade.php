@@ -1,9 +1,31 @@
 @extends('layouts.app')
 @section('title', 'Detail Penerimaan Barang - SIFIT')
 
+@push('css')
+<style>
+    @media print {
+        .page-title-box, .navbar, .left-sidenav, .sidebar, .btn, .breadcrumb, footer, .d-print-none {
+            display: none !important;
+        }
+        body, .page-content, .container-fluid {
+            background-color: #fff !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+        .table-bordered th, .table-bordered td {
+            border: 1px solid #333 !important;
+        }
+    }
+</style>
+@endpush
+
 @section('content')
 <div class="container-fluid">
-    <div class="row">
+    <div class="row d-print-none">
         <div class="col-sm-12">
             <div class="page-title-box">
                 <div class="row">
@@ -20,11 +42,11 @@
                             <i class="las la-arrow-left me-1"></i> Kembali ke Daftar
                         </a>
                         @if($isOpd)
-                            <a href="{{ route('pengeluaran.show', $transaksi->id) }}" target="_blank" class="btn btn-outline-primary">
-                                <i class="las la-print me-1"></i> Cetak Dokumen Penerimaan / SBBK
+                            <a href="{{ route('pengeluaran.show', $transaksi->id) }}" target="_blank" class="btn btn-primary">
+                                <i class="las la-print me-1"></i> Cetak Dokumen SBBK
                             </a>
                         @else
-                            <button type="button" onclick="window.print()" class="btn btn-outline-primary">
+                            <button type="button" onclick="window.print()" class="btn btn-primary">
                                 <i class="las la-print me-1"></i> Cetak Bukti Pemasukan
                             </button>
                         @endif
@@ -34,61 +56,69 @@
         </div>
     </div>
 
+    @if(session('success'))
+        <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm d-print-none" role="alert">
+            <i class="las la-check-circle me-1 fs-5 align-middle"></i> {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     <div class="row">
         <div class="col-12">
             <div class="card shadow-sm border-0 mb-4">
-                <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
                     <div>
-                        <h5 class="card-title mb-0 fw-bold text-primary">
-                            <i class="las la-file-invoice me-2"></i> Nomor Surat / SBBK: {{ $transaksi->nomor_surat }}
-                        </h5>
+                        <h4 class="card-title mb-0 fw-bold text-primary">
+                            <i class="las la-file-invoice me-1"></i> BUKTI PEMASUKAN BARANG
+                        </h4>
+                        <span class="text-muted small">Nomor Surat / SBBK: <strong>{{ $transaksi->nomor_surat }}</strong></span>
                         @if($transaksi->permohonan)
-                            <small class="text-muted">Realisasi dari Permohonan: <strong>{{ $transaksi->permohonan->nomor_permohonan }}</strong></small>
+                            <div class="small text-muted mt-1">Realisasi dari Permohonan: <strong>{{ $transaksi->permohonan->nomor_permohonan }}</strong></div>
                         @endif
                     </div>
-                    <span class="badge bg-success px-3 py-2 fs-6">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 fs-6">
                         <i class="las la-check-circle me-1"></i> Telah Diterima
                     </span>
                 </div>
-                <div class="card-body">
-                    <div class="row mb-4">
-                        <div class="col-md-2 col-sm-6 mb-3">
+                <div class="card-body p-4">
+                    <div class="row mb-4 bg-light p-3 rounded mx-0">
+                        <div class="col-md-2 col-sm-6 mb-2 mb-md-0">
                             <div class="text-muted small">Tanggal SBBK</div>
-                            <div class="fw-bold fs-6">
+                            <div class="fw-bold">
                                 {{ $transaksi->tgl_sbbk ? \Carbon\Carbon::parse($transaksi->tgl_sbbk)->translatedFormat('d F Y') : \Carbon\Carbon::parse($transaksi->tanggal)->translatedFormat('d F Y') }}
                             </div>
                         </div>
 
-                        <div class="col-md-2 col-sm-6 mb-3">
+                        <div class="col-md-2 col-sm-6 mb-2 mb-md-0">
                             <div class="text-muted small">Tanggal Diterima</div>
-                            <div class="fw-bold fs-6 text-primary">
+                            <div class="fw-bold text-primary">
                                 {{ $transaksi->tgl_diterima ? \Carbon\Carbon::parse($transaksi->tgl_diterima)->translatedFormat('d F Y') : \Carbon\Carbon::parse($transaksi->tanggal)->translatedFormat('d F Y') }}
                             </div>
                         </div>
 
-                        <div class="col-md-3 col-sm-6 mb-3">
-                            <div class="text-muted small">Sumber / Pengirim</div>
-                            <div class="fw-bold fs-6 text-primary">
+                        <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
+                            <div class="text-muted small">Sumber / Pemasok</div>
+                            <div class="fw-bold text-primary">
                                 <i class="las la-warehouse me-1"></i>{{ $transaksi->gudangAsal->nama_gudang ?? ($transaksi->pemasok->nama_pemasok ?? 'Gudang Farmasi Pusat') }}
                             </div>
                         </div>
 
-                        <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="col-md-3 col-sm-6 mb-2 mb-md-0">
                             <div class="text-muted small">Lokasi / Instansi Penerima</div>
-                            <div class="fw-bold fs-6 text-success">
+                            <div class="fw-bold text-success">
                                 <i class="las la-hospital me-1"></i>{{ $transaksi->instansi->nama_opd ?? ($transaksi->gudangTujuan->nama_gudang ?? '-') }}
                             </div>
                         </div>
 
-                        <div class="col-md-2 col-sm-6 mb-3">
+                        <div class="col-md-2 col-sm-6">
                             <div class="text-muted small">Petugas Pencatat</div>
-                            <div class="fw-bold fs-6">{{ $transaksi->user->name ?? '-' }}</div>
+                            <div class="fw-bold">{{ $transaksi->user->name ?? '-' }}</div>
                         </div>
                     </div>
 
                     @if($transaksi->catatan)
                     <div class="alert alert-light border mb-4">
-                        <span class="fw-bold"><i class="las la-sticky-note me-1"></i>Catatan:</span> {{ $transaksi->catatan }}
+                        <span class="fw-bold"><i class="las la-sticky-note me-1 text-primary"></i>Catatan:</span> {{ $transaksi->catatan }}
                     </div>
                     @endif
 
@@ -97,7 +127,7 @@
                         <table class="table table-bordered table-striped align-middle mb-0">
                             <thead class="table-light">
                                 <tr>
-                                    <th style="width: 50px;" class="text-center">No</th>
+                                    <th style="width: 45px;" class="text-center">No</th>
                                     <th>Kode</th>
                                     <th>Nama Obat / Logistik</th>
                                     <th>Satuan Terkecil</th>
@@ -121,7 +151,7 @@
                                         <td class="fw-semibold text-dark">
                                             {{ $detail->masterObat->nama_obat ?? '-' }}
                                             @if($detail->masterObat)
-                                                <span class="badge bg-{{ $detail->masterObat->kategori === 'Logistik' ? 'info' : 'success' }}-subtle text-{{ $detail->masterObat->kategori === 'Logistik' ? 'info' : 'success' }} border ms-1" style="font-size: 10px;">
+                                                <span class="badge bg-{{ $detail->masterObat->kategori === 'Logistik' ? 'info' : 'primary' }}-subtle text-{{ $detail->masterObat->kategori === 'Logistik' ? 'info' : 'primary' }} ms-1" style="font-size: 10px;">
                                                     {{ $detail->masterObat->kategori }}
                                                 </span>
                                             @endif
@@ -135,7 +165,7 @@
                                         </td>
                                         <td>
                                             @if($detail->exp_date)
-                                                <span class="badge bg-warning text-dark">
+                                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle">
                                                     {{ \Carbon\Carbon::parse($detail->exp_date)->format('d/m/Y') }}
                                                 </span>
                                             @else

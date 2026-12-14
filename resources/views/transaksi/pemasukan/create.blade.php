@@ -8,12 +8,17 @@
             <div class="page-title-box">
                 <div class="row">
                     <div class="col">
-                        <h4 class="page-title">Tambahkan Pemasukan</h4>
+                        <h4 class="page-title">Tambahkan Pemasukan (Pusat)</h4>
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
                             <li class="breadcrumb-item"><a href="{{ route('pemasukan.index') }}">Daftar Pemasukan</a></li>
                             <li class="breadcrumb-item active">Tambahkan Pemasukan</li>
                         </ol>
+                    </div>
+                    <div class="col-auto align-self-center">
+                        <a href="{{ route('pemasukan.index') }}" class="btn btn-outline-secondary">
+                            <i class="las la-arrow-left me-1"></i> Kembali ke Daftar
+                        </a>
                     </div>
                 </div>
             </div>
@@ -24,20 +29,22 @@
         <div class="col-lg-12">
             <div class="card shadow-sm border-0">
                 <div class="card-header bg-white py-3">
-                    <h5 class="card-title mb-0 fw-bold text-primary">Form Transaksi Pemasukan Barang (Pusat)</h5>
+                    <h5 class="card-title mb-0 fw-bold text-primary">
+                        <i class="las la-truck-loading me-1"></i> Form Transaksi Pemasukan Barang
+                    </h5>
                     <small class="text-muted">Masukkan tanggal SBBK, tanggal diterima, nomor batch/lot, serta harga per pcs per batch. Bagian bertanda <span class="text-danger">*</span> TIDAK BOLEH kosong.</small>
                 </div>
                 <div class="card-body">
                     @if(session('error'))
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            {{ session('error') }}
+                        <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
+                            <i class="las la-exclamation-circle me-1 fs-5 align-middle"></i> {{ session('error') }}
                             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                         </div>
                     @endif
 
                     @if($errors->any())
-                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <ul class="mb-0">
+                        <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm" role="alert">
+                            <ul class="mb-0 ps-3">
                                 @foreach($errors->all() as $err)
                                     <li>{{ $err }}</li>
                                 @endforeach
@@ -91,28 +98,28 @@
                         </div>
 
                         <hr class="my-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <div>
-                                <h5 class="fw-bold text-dark mb-0"><i class="las la-boxes me-2"></i>Item Pada Persediaan (Per Batch & Harga Per Pcs)</h5>
+                                <h5 class="fw-bold text-dark mb-0"><i class="las la-boxes me-2 text-primary"></i>Item Pada Persediaan (Per Batch &amp; Harga Per Pcs)</h5>
                                 <small class="text-muted">Setiap nomor batch/lot memiliki harga satuan terkecil (per pcs) masing-masing. Beda batch bisa beda harga.</small>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addItemRow()">
+                            <button type="button" class="btn btn-sm btn-primary" onclick="addItemRow()">
                                 <i class="las la-plus me-1"></i> Tambah Item
                             </button>
                         </div>
 
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-middle" id="tableItems">
+                        <div class="table-responsive mb-3">
+                            <table class="table table-bordered table-hover align-top mb-0" id="tableItems">
                                 <thead class="table-light">
                                     <tr>
-                                        <th style="width: 26%;">Nama Obat / Logistik (Kode) <span class="text-danger">*</span></th>
-                                        <th style="width: 15%;">No. Batch / No. Lot <span class="text-danger">*</span></th>
-                                        <th style="width: 13%;">Tanggal Kadaluarsa <span class="text-danger">*</span></th>
-                                        <th style="width: 8%;">Satuan</th>
-                                        <th style="width: 10%;">Jumlah <span class="text-danger">*</span></th>
-                                        <th style="width: 14%;">Harga Satuan Terkecil / Pcs (Rp) <span class="text-danger">*</span></th>
-                                        <th style="width: 11%;" class="text-end">Total Harga (Rp)</th>
-                                        <th style="width: 3%;" class="text-center">Aksi</th>
+                                        <th style="min-width: 230px;">Nama Obat / Logistik <span class="text-danger">*</span></th>
+                                        <th style="min-width: 145px;">No. Batch / Lot <span class="text-danger">*</span></th>
+                                        <th style="min-width: 140px;">Tgl Kadaluarsa <span class="text-danger">*</span></th>
+                                        <th style="width: 90px;" class="text-center">Satuan</th>
+                                        <th style="min-width: 100px;">Jumlah <span class="text-danger">*</span></th>
+                                        <th style="min-width: 165px;">Harga / Pcs (Rp) <span class="text-danger">*</span></th>
+                                        <th style="min-width: 145px;" class="text-end">Total Harga (Rp)</th>
+                                        <th style="width: 56px;" class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody id="itemContainer">
@@ -120,22 +127,22 @@
                                 </tbody>
                                 <tfoot class="table-light">
                                     <tr>
-                                        <th colspan="4" class="text-end fw-bold">Total Keseluruhan Pemasukan:</th>
-                                        <th class="text-center fw-bold text-dark" id="displayTotalQty">0</th>
-                                        <th class="text-end small text-muted">Grand Total:</th>
-                                        <th class="text-end fw-bold text-primary fs-6" id="displayGrandTotal">Rp 0</th>
+                                        <th colspan="4" class="text-end fw-bold align-middle">Total Keseluruhan Pemasukan:</th>
+                                        <th class="text-center fw-bold text-dark align-middle" id="displayTotalQty">0</th>
+                                        <th class="text-end small text-muted align-middle">Grand Total:</th>
+                                        <th class="text-end fw-bold text-primary fs-6 align-middle" id="displayGrandTotal">Rp 0</th>
                                         <th></th>
                                     </tr>
                                 </tfoot>
                             </table>
                         </div>
 
-                        <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ route('pemasukan.index') }}" class="btn btn-secondary">
-                                <i class="las la-arrow-left me-1"></i> Kembali
+                        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                            <a href="{{ route('pemasukan.index') }}" class="btn btn-outline-secondary px-3">
+                                <i class="las la-times me-1"></i> Batal
                             </a>
-                            <button type="submit" class="btn btn-primary px-4">
-                                <i class="las la-save me-1"></i> Kirim / Simpan Pemasukan
+                            <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                                <i class="las la-save me-1"></i> Simpan Pemasukan
                             </button>
                         </div>
                     </form>
@@ -173,17 +180,17 @@
             <input type="number" class="form-control input-jumlah" name="items[{INDEX}][jumlah]" min="1" placeholder="Qty" required oninput="recalculateRow(this)">
         </td>
         <td>
-            <div class="input-group input-group-sm">
-                <span class="input-group-text">Rp</span>
+            <div class="input-group">
+                <span class="input-group-text px-2">Rp</span>
                 <input type="number" class="form-control input-harga" name="items[{INDEX}][harga_satuan]" min="0" step="0.01" placeholder="0" required oninput="recalculateRow(this)">
             </div>
-            <div class="small text-muted mt-1 harga-unit-hint"></div>
+            <div class="small text-muted mt-1 harga-unit-hint" style="font-size: 11px;"></div>
         </td>
         <td>
             <input type="text" class="form-control bg-light text-end fw-semibold input-subtotal" readonly value="Rp 0">
         </td>
         <td class="text-center">
-            <button type="button" class="btn btn-sm btn-outline-danger btn-remove-row" onclick="removeItemRow(this)">
+            <button type="button" class="btn btn-sm btn-outline-danger btn-remove-row mt-1" onclick="removeItemRow(this)" title="Hapus Baris">
                 <i class="las la-trash"></i>
             </button>
         </td>
@@ -240,7 +247,7 @@
 
         const hint = row.querySelector('.harga-unit-hint');
         if (hint) {
-            hint.textContent = harga > 0 ? `${formatRupiah(harga)} / ${satuan}` : '';
+            hint.textContent = harga > 0 ? `${formatRupiah(harga)} / ${satuan}` : 'Harga satuan terkecil';
         }
 
         recalculateGrandTotal();
@@ -293,6 +300,8 @@
             const hargaInput = newRow.querySelector('.input-harga');
             if (hargaInput && preset.harga_satuan !== undefined) hargaInput.value = preset.harga_satuan;
             recalculateRow(hargaInput);
+        } else {
+            recalculateRow(newRow.querySelector('.input-harga'));
         }
 
         itemIndex++;

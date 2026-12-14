@@ -138,7 +138,7 @@
                                         </td>
                                     @else
                                         <td>
-                                            <span class="badge bg-secondary">
+                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
                                                 <i class="las la-warehouse me-1"></i>{{ $item->gudangAsal->nama_gudang ?? '-' }}
                                             </span>
                                         </td>
@@ -153,7 +153,7 @@
                                     @endif
 
                                     <td class="text-center">
-                                        <span class="badge bg-primary rounded-pill">{{ $item->detail_transaksis_count ?? $item->detailTransaksis->count() }} Jenis</span>
+                                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2">{{ $item->detail_transaksis_count ?? $item->detailTransaksis->count() }} Jenis</span>
                                     </td>
 
                                     @if(!$isOpd)
@@ -164,7 +164,7 @@
 
                                     <td class="text-center">
                                         <div class="btn-group btn-group-sm" role="group">
-                                            <a href="{{ route('pengeluaran.show', $item->id) }}" class="btn btn-outline-info" title="Lihat SBBK / Cetak">
+                                            <a href="{{ route('pengeluaran.show', $item->id) }}" class="btn btn-outline-primary" title="Lihat SBBK / Cetak">
                                                 <i class="las la-print"></i> Detail
                                             </a>
                                             @if(!$isOpd || is_null($item->gudang_asal_id))

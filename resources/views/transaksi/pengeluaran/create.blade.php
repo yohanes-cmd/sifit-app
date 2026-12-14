@@ -220,7 +220,7 @@
                         </div>
 
                         <div class="table-responsive mb-4">
-                            <table class="table table-bordered table-hover align-middle" id="tableItems">
+                            <table class="table table-bordered table-hover align-top" id="tableItems">
                                 <thead class="table-light">
                                     <tr>
                                         <th style="width: 28%;">Nama Obat / Logistik <span class="text-danger">*</span></th>
@@ -272,7 +272,7 @@
                         </div>
 
                         <div class="d-flex justify-content-between mt-4 pt-3 border-top">
-                            <a href="{{ route('pengeluaran.index') }}" class="btn btn-secondary px-3">
+                            <a href="{{ route('pengeluaran.index') }}" class="btn btn-outline-secondary px-3">
                                 <i class="las la-times me-1"></i> Batal
                             </a>
                             <button type="submit" class="btn btn-primary px-4 fw-bold" id="btnSubmit">

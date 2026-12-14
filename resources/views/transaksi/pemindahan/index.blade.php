@@ -95,20 +95,20 @@
                                         </td>
                                     @else
                                         <td>
-                                            <span class="badge bg-secondary">
+                                            <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle">
                                                 <i class="las la-warehouse me-1"></i>{{ $item->gudangAsal->nama_gudang ?? '-' }}
                                             </span>
                                         </td>
                                         <td>
-                                            <span class="badge bg-info text-dark">
+                                            <span class="badge bg-info-subtle text-info">
                                                 <i class="las la-warehouse me-1"></i>{{ $item->gudangTujuan->nama_gudang ?? '-' }}
                                             </span>
                                         </td>
-                                        <td>{{ Str::limit($item->catatan ?? '-', 40) }}</td>
+                                        <td><span class="text-muted small">{{ Str::limit($item->catatan ?? '-', 40) }}</span></td>
                                     @endif
 
                                     <td class="text-center">
-                                        <span class="badge bg-primary rounded-pill">{{ $item->detail_transaksis_count ?? $item->detailTransaksis->count() }} Jenis</span>
+                                        <span class="badge bg-primary-subtle text-primary rounded-pill px-2">{{ $item->detail_transaksis_count ?? $item->detailTransaksis->count() }} Jenis</span>
                                     </td>
                                     @if(!$isOpd)
                                         <td class="text-end fw-bold text-success">
@@ -118,7 +118,7 @@
 
                                     <td class="text-center">
                                         <div class="btn-group btn-group-sm" role="group">
-                                            <a href="{{ route('pemindahan.show', $item->id) }}" class="btn btn-outline-info" title="Lihat Detail">
+                                            <a href="{{ route('pemindahan.show', $item->id) }}" class="btn btn-outline-primary" title="Lihat Detail">
                                                 <i class="las la-eye"></i> Detail
                                             </a>
                                             @can('pemindahan-delete')

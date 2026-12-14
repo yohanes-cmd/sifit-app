@@ -58,6 +58,35 @@
         background: linear-gradient(135deg, #0d4452 0%, #09313b 50%, #3b9b91 100%);
         color: #ffffff !important;
     }
+    .nav-sifit-tabs .nav-link {
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 14px;
+        color: #475569;
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        transition: all 0.2s ease;
+    }
+    .nav-sifit-tabs .nav-link:hover {
+        border-color: #115566;
+        color: #115566;
+    }
+    .nav-sifit-tabs .nav-link.active {
+        background-color: #115566 !important;
+        border-color: #115566 !important;
+        color: #ffffff !important;
+        box-shadow: 0 2px 6px rgba(17, 85, 102, 0.25);
+    }
+    .nav-sifit-tabs .nav-link.active .badge-count {
+        background-color: rgba(255, 255, 255, 0.22) !important;
+        color: #ffffff !important;
+    }
+    .nav-sifit-tabs .nav-link .badge-count {
+        background-color: #e2e8f0;
+        color: #334155;
+        font-size: 11px;
+    }
 </style>
 @endpush
 
@@ -104,17 +133,17 @@
                                     : 'Katalog data master Obat Farmasi dengan pencatatan No. Batch / No. Lot, regulasi golongan obat, dan agregasi stok gudang pusat.' }}
                             </p>
                         </div>
-                        <ul class="nav nav-pills gap-2">
+                        <ul class="nav nav-pills nav-sifit-tabs gap-2">
                             <li class="nav-item">
-                                <a class="nav-link py-1 px-3 {{ !$isLogistikPage ? 'active' : 'bg-light text-dark border' }}" href="{{ route('master-obat.index') }}">
+                                <a class="nav-link {{ !$isLogistikPage ? 'active' : '' }}" href="{{ route('master-obat.index') }}">
                                     <i class="las la-capsules me-1"></i> Master Obat
-                                    <span class="badge {{ !$isLogistikPage ? 'bg-white text-primary' : 'bg-secondary text-white' }} ms-1">{{ $totalObat ?? 0 }}</span>
+                                    <span class="badge badge-count ms-1">{{ $totalObat ?? 0 }}</span>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link py-1 px-3 {{ $isLogistikPage ? 'active' : 'bg-light text-dark border' }}" href="{{ route('master-logistik.index') }}">
+                                <a class="nav-link {{ $isLogistikPage ? 'active' : '' }}" href="{{ route('master-logistik.index') }}">
                                     <i class="las la-boxes me-1"></i> Master Logistik
-                                    <span class="badge {{ $isLogistikPage ? 'bg-white text-primary' : 'bg-secondary text-white' }} ms-1">{{ $totalLogistik ?? 0 }}</span>
+                                    <span class="badge badge-count ms-1">{{ $totalLogistik ?? 0 }}</span>
                                 </a>
                             </li>
                         </ul>

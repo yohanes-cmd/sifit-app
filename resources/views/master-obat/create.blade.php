@@ -46,13 +46,13 @@
         box-shadow: 0 2px 8px rgba(17, 85, 102, 0.3);
     }
     .btn-toggle-jenis.active-logistik {
-        background: #0284c7;
-        border-color: #0284c7;
+        background: #2b7a78;
+        border-color: #2b7a78;
         color: #ffffff;
-        box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+        box-shadow: 0 2px 8px rgba(43, 122, 120, 0.3);
     }
     .btn-sifit-submit {
-        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+        background: linear-gradient(135deg, #115566 0%, #0d4452 50%, #4db6ac 100%);
         color: #ffffff;
         border: none;
         padding: 9px 24px;
@@ -62,10 +62,10 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+        box-shadow: 0 3px 10px rgba(17, 85, 102, 0.25);
     }
     .btn-sifit-submit:hover {
-        background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+        background: linear-gradient(135deg, #0d4452 0%, #09313b 50%, #3b9b91 100%);
         color: #ffffff;
     }
 </style>

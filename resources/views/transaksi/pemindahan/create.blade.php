@@ -15,6 +15,11 @@
                             <li class="breadcrumb-item active">Tambah Pemindahan</li>
                         </ol>
                     </div>
+                    <div class="col-auto align-self-center">
+                        <a href="{{ route('pemindahan.index') }}" class="btn btn-outline-secondary">
+                            <i class="las la-arrow-left me-1"></i> Kembali ke Daftar
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -87,12 +92,12 @@
                         </div>
 
                         <hr class="my-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             <div>
-                                <h5 class="fw-bold text-dark mb-0"><i class="las la-boxes me-2"></i>Daftar Item Barang Dipindahkan</h5>
+                                <h5 class="fw-bold text-dark mb-0"><i class="las la-boxes me-2 text-primary"></i>Daftar Item Barang Dipindahkan</h5>
                                 <small class="text-muted">Harga per pcs otomatis mengikuti harga batch dari pemasukan di gudang asal.</small>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-primary" id="btnTambahItem" onclick="addItemRow()">
+                            <button type="button" class="btn btn-sm btn-primary" id="btnTambahItem" onclick="addItemRow()">
                                 <i class="las la-plus me-1"></i> Tambah Item
                             </button>
                         </div>
@@ -102,17 +107,17 @@
                             <div>Silakan pilih <strong>Dari Gudang (Asal)</strong> terlebih dahulu untuk memuat stok dan harga per batch.</div>
                         </div>
 
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-middle" id="tableItems">
+                        <div class="table-responsive mb-3">
+                            <table class="table table-bordered table-hover align-top mb-0" id="tableItems">
                                 <thead class="table-light">
                                     <tr>
-                                        <th style="width: 28%;">Pilih Obat / Logistik <span class="text-danger">*</span></th>
-                                        <th style="width: 23%;">No. Batch / No. Lot &amp; Exp <span class="text-danger">*</span></th>
-                                        <th style="width: 9%;">Satuan</th>
-                                        <th style="width: 12%;">Jumlah (Qty) <span class="text-danger">*</span></th>
-                                        <th style="width: 13%;">Harga / Pcs (Rp)</th>
-                                        <th style="width: 12%;" class="text-end">Total Harga (Rp)</th>
-                                        <th style="width: 3%;" class="text-center">Aksi</th>
+                                        <th style="min-width: 230px;">Pilih Obat / Logistik <span class="text-danger">*</span></th>
+                                        <th style="min-width: 195px;">No. Batch / Lot &amp; Exp <span class="text-danger">*</span></th>
+                                        <th style="width: 90px;" class="text-center">Satuan</th>
+                                        <th style="min-width: 110px;">Jumlah (Qty) <span class="text-danger">*</span></th>
+                                        <th style="min-width: 155px;">Harga / Pcs (Rp)</th>
+                                        <th style="min-width: 140px;" class="text-end">Total Harga (Rp)</th>
+                                        <th style="width: 56px;" class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody id="itemContainer">
@@ -120,21 +125,21 @@
                                 </tbody>
                                 <tfoot class="table-light">
                                     <tr>
-                                        <th colspan="3" class="text-end fw-bold">Total Barang Dipindahkan:</th>
-                                        <th class="text-center fw-bold text-dark" id="displayTotalQty">0</th>
-                                        <th class="text-end text-muted small">Grand Total:</th>
-                                        <th class="text-end fw-bold text-primary fs-6" id="displayGrandTotal">Rp 0</th>
+                                        <th colspan="3" class="text-end fw-bold align-middle">Total Barang Dipindahkan:</th>
+                                        <th class="text-center fw-bold text-dark align-middle" id="displayTotalQty">0</th>
+                                        <th class="text-end text-muted small align-middle">Grand Total:</th>
+                                        <th class="text-end fw-bold text-primary fs-6 align-middle" id="displayGrandTotal">Rp 0</th>
                                         <th></th>
                                     </tr>
                                 </tfoot>
                             </table>
                         </div>
 
-                        <div class="d-flex justify-content-between mt-4">
-                            <a href="{{ route('pemindahan.index') }}" class="btn btn-secondary">
-                                <i class="las la-arrow-left me-1"></i> Kembali
+                        <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                            <a href="{{ route('pemindahan.index') }}" class="btn btn-outline-secondary px-3">
+                                <i class="las la-times me-1"></i> Batal
                             </a>
-                            <button type="submit" class="btn btn-primary px-4" id="btnSubmit">
+                            <button type="submit" class="btn btn-primary px-4 fw-semibold" id="btnSubmit">
                                 <i class="las la-save me-1"></i> Simpan Transaksi Pemindahan
                             </button>
                         </div>
@@ -166,18 +171,18 @@
             <div class="stock-feedback small text-muted mt-1"></div>
         </td>
         <td>
-            <div class="input-group input-group-sm">
-                <span class="input-group-text">Rp</span>
+            <div class="input-group">
+                <span class="input-group-text px-2">Rp</span>
                 <input type="text" class="form-control bg-light text-end input-harga-display" readonly value="0">
             </div>
             <input type="hidden" class="input-harga-raw" value="0">
-            <div class="small text-muted mt-1" style="font-size: 10.5px;">Otomatis per batch</div>
+            <div class="small text-muted mt-1" style="font-size: 11px;">Otomatis per batch</div>
         </td>
         <td>
             <input type="text" class="form-control bg-light text-end fw-semibold input-subtotal" readonly value="Rp 0">
         </td>
         <td class="text-center">
-            <button type="button" class="btn btn-sm btn-outline-danger btn-remove-row" onclick="removeItemRow(this)">
+            <button type="button" class="btn btn-sm btn-outline-danger btn-remove-row mt-1" onclick="removeItemRow(this)" title="Hapus Baris">
                 <i class="las la-trash"></i>
             </button>
         </td>
