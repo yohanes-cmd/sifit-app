@@ -101,11 +101,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-shopping-basket" style="color: var(--sifit-accent);"></i> Keranjang Permintaan Obat</h1>
                 <p>Daftar alokasi obat dan kelengkapan dokumen permohonan farmasi resmi</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -124,20 +124,20 @@
 
         {{-- Flash Messages --}}
         @if(session('success'))
-            <div class="alert alert-success wow fadeInDown" data-wow-delay="0.05s" style="border-radius: 6px; border-left: 4px solid #10b981; margin-bottom: 18px; padding: 10px 16px; font-size: 13px;">
+            <div class="alert alert-success" style="border-radius: 6px; border-left: 4px solid #10b981; margin-bottom: 18px; padding: 10px 16px; font-size: 13px;">
                 <i class="fa fa-check-circle" style="margin-right: 6px;"></i> {{ session('success') }}
             </div>
         @endif
 
         @if(session('error'))
-            <div class="alert alert-danger wow fadeInDown" data-wow-delay="0.05s" style="border-radius: 6px; border-left: 4px solid #ef4444; margin-bottom: 18px; padding: 10px 16px; font-size: 13px;">
+            <div class="alert alert-danger" style="border-radius: 6px; border-left: 4px solid #ef4444; margin-bottom: 18px; padding: 10px 16px; font-size: 13px;">
                 <i class="fa fa-exclamation-triangle" style="margin-right: 6px;"></i> {{ session('error') }}
             </div>
         @endif
 
         @if(empty($cart) || count($cart) === 0)
             {{-- EMPTY STATE --}}
-            <div class="text-center wow fadeInUp" data-wow-delay="0.1s" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 50px 20px; box-shadow: 0 4px 16px rgba(17,85,102,0.04);">
+            <div class="text-center" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 50px 20px; box-shadow: 0 4px 16px rgba(17,85,102,0.04);">
                 <div style="width: 70px; height: 70px; line-height: 70px; border-radius: 50%; background: #f0fdfa; color: #115566; font-size: 28px; margin: 0 auto 16px;">
                     <i class="fa fa-shopping-basket"></i>
                 </div>
@@ -152,7 +152,7 @@
         @else
             {{-- ALERT REGULASI OBAT RESEP --}}
             @if($hasPrescriptionItem)
-                <div class="wow fadeInDown" data-wow-delay="0.05s" style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: #92400e; line-height: 1.5;">
+                <div style="background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #f59e0b; border-radius: 6px; padding: 12px 16px; margin-bottom: 18px; display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: #92400e; line-height: 1.5;">
                     <i class="fa fa-exclamation-circle" style="font-size: 16px; color: #d97706; margin-top: 1px;"></i>
                     <div>
                         <strong>Pemberitahuan Regulasi Farmasi:</strong> Terdapat obat di dalam keranjang Anda yang berstatus <strong>Wajib Resep Dokter</strong>. Resep dokter yang valid wajib dilampirkan atau diverifikasi oleh tenaga farmasi resmi sebelum penyerahan obat.
@@ -162,7 +162,7 @@
 
             <div class="row">
                 {{-- TABEL ITEM KERANJANG --}}
-                <div class="col-lg-8 col-md-12 wow fadeInLeft" data-wow-delay="0.1s">
+                <div class="col-lg-8 col-md-12">
                     <div class="sifit-cart-card">
                         <div class="table-responsive">
                             <table class="sifit-cart-table">
@@ -263,7 +263,7 @@
                 </div>
 
                 {{-- RINGKASAN KERANJANG --}}
-                <div class="col-lg-4 col-md-12 wow fadeInRight" data-wow-delay="0.15s">
+                <div class="col-lg-4 col-md-12">
                     <div class="sifit-summary-card">
                         <h4>Ringkasan Permintaan</h4>
                         <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13.5px; color: #475569;">
@@ -356,7 +356,7 @@
             reverseButtons: true
         }).then((result) => {
             if (result.isConfirmed) {
-                window.location.href = "{{ route('frontend.cart.clear') }}";
+                window.location.href ="{{ route('frontend.cart.clear') }}";
             }
         });
     }

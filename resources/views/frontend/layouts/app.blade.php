@@ -18,13 +18,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    {{-- CSS Template Dasar & Animasi --}}
+    {{-- CSS Template Dasar --}}
     <link rel="stylesheet" href="{{ asset('frontend/css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('frontend/css/animate.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/css/responsive.css') }}">
 
     {{-- CSS Tema Formal Pemerintahan SIFIT (#115566 & #4db6ac) --}}
-    <link rel="stylesheet" href="{{ asset('frontend/css/sifit-formal-theme.css') }}?v={{ time() }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/sifit-formal-theme.css') }}?v={{ filemtime(public_path('frontend/css/sifit-formal-theme.css')) }}">
+    <script>
+        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('sifit-anim-prep');
+            setTimeout(function() { document.documentElement.classList.remove('sifit-anim-prep'); }, 450);
+        }
+    </script>
 
     @stack('styles')
 </head>
@@ -238,80 +243,92 @@
         {{-- ========================= --}}
         {{-- KONTEN HALAMAN UTAMA --}}
         {{-- ========================= --}}
-        @yield('content')
+        <main id="sifit-main-content" class="sifit-main-content">
+            @yield('content')
+        </main>
         {{-- ========================= --}}
 
         {{-- FOOTER FORMAL PEMERINTAHAN --}}
-        <footer id="kontak" class="footer-area">
+        <footer id="kontak" class="footer-area sifit-footer">
             <div class="container">
-                <div class="row">
+                <div class="row sifit-footer-grid">
 
-                    {{-- TENTANG SIFIT & PEMPROV --}}
-                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
-                        <div class="single-footer-widget pd-bottom50">
+                    {{-- KOLOM 1: PROFIL INSTANSI & LOGO SIFIT --}}
+                    <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 sifit-footer-col">
+                        <div class="single-footer-widget">
                             <div class="title">
                                 <h3>SIFIT Provinsi Riau</h3>
                                 <span class="border"></span>
                             </div>
-                            <div class="our-info">
-                                <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                                    <div style="background: #ffffff; padding: 6px 12px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.15);">
-                                        <img src="{{ asset('assets/images/logo-sifit.png') }}" alt="Logo SIFIT" style="height: 38px; object-fit: contain;">
+                            <div class="our-info sifit-footer-about">
+                                <div class="sifit-footer-logo-wrap">
+                                    <div class="sifit-footer-logo-badge">
+                                        <img src="{{ asset('assets/images/logo-sifit.png') }}" alt="Logo SIFIT">
                                     </div>
                                 </div>
-                                <p style="line-height: 24px; color: #cbd5e1;">
+                                <p class="sifit-footer-desc">
                                     Sistem Informasi Farmasi Terintegrasi (SIFIT) merupakan platform resmi pelayanan data obat, publikasi kefarmasian, dan dokumentasi kesehatan Pemerintah Provinsi Riau.
                                 </p>
-                                <a href="{{ route('frontend.about') }}" style="color: var(--sifit-accent); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;">
+                                <a href="{{ route('frontend.about') }}" class="sifit-footer-more-link">
                                     Profil Lengkap Sistem <i class="fa fa-arrow-right"></i>
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    {{-- TAUTAN NAVIGASI --}}
-                    <div class="col-lg-2 col-md-6 col-sm-6 col-xs-12">
-                        <div class="single-footer-widget pd-bottom50">
+                    {{-- KOLOM 2: MENU UTAMA --}}
+                    <div class="col-lg-2 col-md-6 col-sm-6 col-xs-12 sifit-footer-col">
+                        <div class="single-footer-widget">
                             <div class="title">
                                 <h3>Menu Utama</h3>
                                 <span class="border"></span>
                             </div>
-                            <ul class="usefull-links">
-                                <li><a href="{{ route('frontend.home') }}"><i class="fa fa-angle-right"></i> Beranda</a></li>
-                                <li><a href="{{ route('frontend.about') }}"><i class="fa fa-angle-right"></i> Profil & Visi Misi</a></li>
-                                <li><a href="{{ route('frontend.berita') }}"><i class="fa fa-angle-right"></i> Berita & Informasi</a></li>
-                                <li><a href="{{ route('frontend.galeri') }}"><i class="fa fa-angle-right"></i> Galeri</a></li>
-                                <li><a href="{{ route('frontend.contact') }}"><i class="fa fa-angle-right"></i> Kontak & Pengaduan</a></li>
-                                <li><a href="{{ route('permohonan.create') }}"><i class="fa fa-angle-right"></i> Permohonan Obat OPD</a></li>
+                            <ul class="usefull-links sifit-footer-links">
+                                <li><a href="{{ route('frontend.home') }}"><i class="fa fa-angle-right"></i> <span>Beranda</span></a></li>
+                                <li><a href="{{ route('frontend.about') }}"><i class="fa fa-angle-right"></i> <span>Profil &amp; Visi Misi</span></a></li>
+                                <li><a href="{{ route('frontend.berita') }}"><i class="fa fa-angle-right"></i> <span>Berita &amp; Informasi</span></a></li>
+                                <li><a href="{{ route('frontend.galeri') }}"><i class="fa fa-angle-right"></i> <span>Galeri</span></a></li>
+                                <li><a href="{{ route('frontend.contact') }}"><i class="fa fa-angle-right"></i> <span>Kontak &amp; Pengaduan</span></a></li>
+                                <li><a href="{{ route('permohonan.create') }}"><i class="fa fa-angle-right"></i> <span>Permohonan Obat OPD</span></a></li>
                             </ul>
                         </div>
                     </div>
 
-                    {{-- INFORMASI PENGGUNAAN OBAT --}}
-                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
-                        <div class="single-footer-widget pd-bottom50">
+                    {{-- KOLOM 3: LAYANAN PUBLIK --}}
+                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 sifit-footer-col">
+                        <div class="single-footer-widget">
                             <div class="title">
                                 <h3>Layanan Publik</h3>
                                 <span class="border"></span>
                             </div>
-                            <ul class="usefull-links">
-                                <li><a href="{{ route('frontend.informasi-obat') }}"><i class="fa fa-angle-right"></i> Panduan Penggunaan Obat</a></li>
-                                <li><a href="{{ route('frontend.about.faq') }}"><i class="fa fa-angle-right"></i> Tanya Jawab (FAQ)</a></li>
-                                <li><a href="{{ route('frontend.galeri') }}"><i class="fa fa-angle-right"></i> Dokumentasi Kegiatan</a></li>
-                                <li><a href="{{ route('frontend.contact') }}"><i class="fa fa-angle-right"></i> Pengaduan & Kontak</a></li>
-                                <li><a href="{{ route('login') }}"><i class="fa fa-angle-right"></i> Akses Panel Instansi</a></li>
+                            <ul class="usefull-links sifit-footer-links">
+                                <li><a href="{{ route('frontend.informasi-obat') }}"><i class="fa fa-angle-right"></i> <span>Panduan Penggunaan Obat</span></a></li>
+                                <li><a href="{{ route('frontend.about.faq') }}"><i class="fa fa-angle-right"></i> <span>Tanya Jawab (FAQ)</span></a></li>
+                                <li><a href="{{ route('frontend.galeri') }}"><i class="fa fa-angle-right"></i> <span>Dokumentasi Kegiatan</span></a></li>
+                                @if(($siteSettings['skm_aktif'] ?? '1') === '1')
+                                    <li>
+                                        <a
+                                            href="{{ !empty($siteSettings['skm_link_url']) ? $siteSettings['skm_link_url'] : route('frontend.home') . '#skm-banner' }}"
+                                            @if(!empty($siteSettings['skm_link_url'])) target="_blank" rel="noopener noreferrer" @endif
+                                        >
+                                            <i class="fa fa-angle-right"></i> <span>Survei Kepuasan (SKM)</span>
+                                        </a>
+                                    </li>
+                                @endif
+                                <li><a href="{{ route('frontend.contact') }}"><i class="fa fa-angle-right"></i> <span>Pengaduan &amp; Kontak</span></a></li>
+                                <li><a href="{{ route('login') }}"><i class="fa fa-angle-right"></i> <span>Akses Panel Instansi</span></a></li>
                             </ul>
                         </div>
                     </div>
 
-                    {{-- KONTAK RESMI --}}
-                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
-                        <div class="single-footer-widget mar-bottom">
+                    {{-- KOLOM 4: KONTAK INSTANSI --}}
+                    <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 sifit-footer-col">
+                        <div class="single-footer-widget">
                             <div class="title">
                                 <h3>Kontak Instansi</h3>
                                 <span class="border"></span>
                             </div>
-                            <ul class="footer-contact-info">
+                            <ul class="footer-contact-info sifit-footer-contact">
                                 <li>
                                     <div class="icon-holder">
                                         <i class="fa fa-building-o"></i>
@@ -354,24 +371,20 @@
         {{-- END FOOTER --}}
 
         {{-- FOOTER BOTTOM COPYRIGHT --}}
-        <section class="footer-bottom-area">
+        <section class="footer-bottom-area sifit-footer-bottom">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-8">
-                        <div class="copyright-text">
-                            <p>
-                                Hak Cipta © {{ date('Y') }} <strong>Pemerintah Provinsi Riau</strong> - SIFIT (Sistem Informasi Farmasi Terintegrasi). Seluruh Hak Cipta Dilindungi.
-                            </p>
-                        </div>
+                <div class="sifit-footer-bottom-inner">
+                    <div class="copyright-text sifit-footer-copyright">
+                        <p>
+                            Hak Cipta © {{ date('Y') }} <strong>Pemerintah Provinsi Riau</strong> - SIFIT (Sistem Informasi Farmasi Terintegrasi). Seluruh Hak Cipta Dilindungi.
+                        </p>
                     </div>
-                    <div class="col-md-4">
-                        <ul class="footer-social-links pull-right">
-                            <li><a href="#"><i class="fa fa-facebook"></i></a></li>
-                            <li><a href="#"><i class="fa fa-twitter"></i></a></li>
-                            <li><a href="#"><i class="fa fa-instagram"></i></a></li>
-                            <li><a href="#"><i class="fa fa-youtube-play"></i></a></li>
-                        </ul>
-                    </div>
+                    <ul class="footer-social-links sifit-footer-social">
+                        <li><a href="#" aria-label="Facebook" title="Facebook"><i class="fa fa-facebook"></i></a></li>
+                        <li><a href="#" aria-label="Twitter" title="Twitter"><i class="fa fa-twitter"></i></a></li>
+                        <li><a href="#" aria-label="Instagram" title="Instagram"><i class="fa fa-instagram"></i></a></li>
+                        <li><a href="#" aria-label="YouTube" title="YouTube"><i class="fa fa-youtube-play"></i></a></li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -386,7 +399,6 @@
 
     {{-- JAVASCRIPT ASSETS --}}
     <script src="{{ asset('frontend/js/jquery-1.11.1.min.js') }}"></script>
-    <script src="{{ asset('frontend/js/wow.js') }}"></script>
     <script src="{{ asset('frontend/js/bootstrap.min.js') }}"></script>
     <script src="{{ asset('frontend/js/jquery.bxslider.min.js') }}"></script>
     <script src="{{ asset('frontend/js/jquery.countTo.js') }}"></script>
@@ -413,8 +425,12 @@
     <script src="{{ asset('frontend/assets/revolution/js/extensions/revolution.extension.slideanims.min.js') }}"></script>
     <script src="{{ asset('frontend/assets/revolution/js/extensions/revolution.extension.video.min.js') }}"></script>
 
+    {{-- GSAP & ScrollTrigger --}}
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
     {{-- CUSTOM JS --}}
-    <script src="{{ asset('frontend/js/custom.js') }}"></script>
+    <script src="{{ asset('frontend/js/custom.js') }}?v={{ filemtime(public_path('frontend/js/custom.js')) }}"></script>
 
     {{-- SweetAlert2 for Modern Modals --}}
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

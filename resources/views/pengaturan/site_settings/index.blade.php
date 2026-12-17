@@ -37,7 +37,7 @@
     @endif
 
     <div class="card shadow-sm border-0">
-        <form action="{{ route('site-settings.update') }}" method="POST" id="siteSettingsForm" novalidate>
+        <form action="{{ route('site-settings.update') }}" method="POST" id="siteSettingsForm" enctype="multipart/form-data" novalidate>
             @csrf
             @method('PUT')
 
@@ -63,6 +63,11 @@
                     <li class="nav-item" role="presentation">
                         <button class="nav-link fw-semibold" id="kontak-tab" data-bs-toggle="tab" data-bs-target="#kontak" type="button" role="tab" onclick="document.getElementById('active_tab_input').value='kontak'">
                             <i class="las la-phone me-1"></i> Kontak & Jam Layanan
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-semibold" id="skm-tab" data-bs-toggle="tab" data-bs-target="#skm" type="button" role="tab" onclick="document.getElementById('active_tab_input').value='skm'">
+                            <i class="las la-poll-h me-1"></i> Banner SKM
                         </button>
                     </li>
                 </ul>
@@ -195,6 +200,131 @@
                             <label class="form-label fw-bold text-dark">URL Embed Google Maps</label>
                             <input type="text" name="kontak_maps_embed" class="form-control" value="{{ old('kontak_maps_embed', $settings['kontak_maps_embed'] ?? '') }}">
                             <small class="text-muted">Masukkan link `https://www.google.com/maps/embed?...` untuk peta interaktif di halaman Kontak.</small>
+                        </div>
+                    </div>
+
+                    {{-- TAB 5: BANNER SKM (SURVEI KEPUASAN MASYARAKAT) --}}
+                    <div class="tab-pane fade" id="skm" role="tabpanel">
+                        <div class="alert alert-info border-0 d-flex align-items-center mb-4">
+                            <i class="las la-info-circle fs-4 me-2"></i>
+                            <div>
+                                Atur tampilan <strong>Banner Survei Kepuasan Masyarakat (SKM)</strong> yang muncul pada halaman Beranda portal publik SIFIT.
+                            </div>
+                        </div>
+
+                        <div class="mb-4 p-3 rounded border bg-light d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold text-dark">Tampilkan Banner SKM di Beranda</div>
+                                <small class="text-muted">Aktifkan untuk menampilkan banner ajakan survei kepuasan pada halaman depan website.</small>
+                            </div>
+                            <div class="form-check form-switch m-0">
+                                <input type="hidden" name="skm_aktif" value="0">
+                                <input
+                                    class="form-check-input"
+                                    type="checkbox"
+                                    role="switch"
+                                    id="skm_aktif"
+                                    name="skm_aktif"
+                                    value="1"
+                                    style="width: 3em; height: 1.5em; cursor: pointer;"
+                                    {{ old('skm_aktif', $settings['skm_aktif'] ?? '1') === '1' ? 'checked' : '' }}
+                                >
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-5 mb-3">
+                                <label class="form-label fw-bold text-dark">Label Badge</label>
+                                <input type="text" name="skm_badge" class="form-control @error('skm_badge') is-invalid @enderror" value="{{ old('skm_badge', $settings['skm_badge'] ?? 'Survei Kepuasan Masyarakat (SKM)') }}" placeholder="Contoh: Survei Kepuasan Masyarakat (SKM)">
+                                @error('skm_badge')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-7 mb-3">
+                                <label class="form-label fw-bold text-dark">Judul Utama Banner</label>
+                                <input type="text" name="skm_judul" class="form-control @error('skm_judul') is-invalid @enderror" value="{{ old('skm_judul', $settings['skm_judul'] ?? 'Nilai Kualitas Pelayanan Kami Melalui Survei Kepuasan Masyarakat') }}">
+                                @error('skm_judul')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark">Deskripsi / Ajakan Singkat</label>
+                            <textarea name="skm_deskripsi" class="form-control @error('skm_deskripsi') is-invalid @enderror" rows="3">{{ old('skm_deskripsi', $settings['skm_deskripsi'] ?? 'Partisipasi Anda dalam mengisi Survei Kepuasan Masyarakat (SKM) sangat berarti untuk peningkatan transparansi, kecepatan, dan mutu pelayanan kefarmasian Dinas Kesehatan Provinsi Riau.') }}</textarea>
+                            @error('skm_deskripsi')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold text-dark">Teks Tombol CTA</label>
+                                <input type="text" name="skm_label_tombol" class="form-control @error('skm_label_tombol') is-invalid @enderror" value="{{ old('skm_label_tombol', $settings['skm_label_tombol'] ?? 'Isi Survei Kepuasan (SKM)') }}">
+                                @error('skm_label_tombol')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-8 mb-3">
+                                <label class="form-label fw-bold text-dark">URL Tautan Survei SKM</label>
+                                <input type="url" name="skm_link_url" class="form-control @error('skm_link_url') is-invalid @enderror" value="{{ old('skm_link_url', $settings['skm_link_url'] ?? '') }}" placeholder="https://forms.gle/... atau https://skm.riau.go.id/...">
+                                @error('skm_link_url')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                                <small class="text-muted">Link tujuan saat tombol diklik (Google Form, portal e-SKM, dll). Jika dikosongkan, tombol diarahkan ke halaman Kontak.</small>
+                            </div>
+                        </div>
+
+                        <div class="border rounded p-3 mb-3 bg-light">
+                            <h6 class="fw-bold text-primary mb-3"><i class="las la-chart-bar me-1"></i> Informasi Indeks Kepuasan Masyarakat (Opsional)</h6>
+                            <div class="row">
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label fw-semibold">Nilai IKM</label>
+                                    <input type="text" name="skm_nilai_ikm" class="form-control @error('skm_nilai_ikm') is-invalid @enderror" value="{{ old('skm_nilai_ikm', $settings['skm_nilai_ikm'] ?? '90.50') }}" placeholder="Contoh: 90.50">
+                                    @error('skm_nilai_ikm')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label fw-semibold">Predikat Mutu</label>
+                                    <input type="text" name="skm_predikat" class="form-control @error('skm_predikat') is-invalid @enderror" value="{{ old('skm_predikat', $settings['skm_predikat'] ?? 'Sangat Baik') }}" placeholder="Contoh: Sangat Baik">
+                                    @error('skm_predikat')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                                <div class="col-md-4 mb-2">
+                                    <label class="form-label fw-semibold">Periode Penilaian</label>
+                                    <input type="text" name="skm_periode" class="form-control @error('skm_periode') is-invalid @enderror" value="{{ old('skm_periode', $settings['skm_periode'] ?? 'Periode Tahun ' . date('Y')) }}" placeholder="Contoh: Semester I 2026">
+                                    @error('skm_periode')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <small class="text-muted">Kosongkan kolom Nilai IKM jika tidak ingin menampilkan kartu angka indeks di sisi kanan banner.</small>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label fw-bold text-dark">Gambar Poster / QR Code SKM (Opsional)</label>
+                            <input type="file" name="skm_gambar" class="form-control @error('skm_gambar') is-invalid @enderror" accept="image/jpeg,image/png,image/webp">
+                            @error('skm_gambar')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                            <small class="text-muted">Format JPG, PNG, atau WEBP (maks. 2 MB). Jika diunggah, gambar/QR Code akan ditampilkan di sisi kanan banner.</small>
+
+                            @if(!empty($settings['skm_gambar']))
+                                <div class="mt-3 p-3 border rounded bg-white d-flex align-items-center gap-3 flex-wrap">
+                                    <img src="{{ asset('storage/' . $settings['skm_gambar']) }}" alt="Preview Banner SKM" style="height: 84px; width: auto; border-radius: 8px; border: 1px solid #e2e8f0; object-fit: contain;">
+                                    <div>
+                                        <div class="small fw-semibold text-dark mb-1">Gambar SKM aktif saat ini</div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="skm_hapus_gambar" value="1" id="skm_hapus_gambar">
+                                            <label class="form-check-label text-danger small fw-semibold" for="skm_hapus_gambar">
+                                                Hapus gambar saat menyimpan
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </div>
 

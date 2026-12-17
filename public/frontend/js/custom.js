@@ -104,22 +104,35 @@ function scrollToTop() {
 
 
 //=== Prealoder===
+function notifyPreloaderDone() {
+    if (!window.__sifitPreloaderDone) {
+        window.__sifitPreloaderDone = true;
+        jQuery(document).trigger('sifit:preloaderDone');
+    }
+}
+
 function prealoader() {
     if($('.preloader').length){
-        $('.preloader').fadeOut(250, function() {
+        $('.preloader').fadeOut(220, function() {
             $(this).addClass('loaded');
+            notifyPreloaderDone();
         });
+    } else {
+        notifyPreloaderDone();
     }
 }
 
 // Fail-safe: pastikan preloader selalu tertutup dalam maks 600ms
 setTimeout(function() {
     if($('.preloader').is(':visible')) {
-        $('.preloader').fadeOut(200, function() {
+        $('.preloader').fadeOut(180, function() {
             $(this).addClass('loaded');
+            notifyPreloaderDone();
         });
+    } else {
+        notifyPreloaderDone();
     }
-}, 600);
+}, 500);
 
 
 
@@ -757,20 +770,385 @@ if($("#request-form").length){
 
 
 
-// Elements Animation
-if($('.wow').length){
-    var wow = new WOW({
-    mobile:       false
+// Elements Animation disabled globally for consistent, calm government UI
+
+
+
+
+// Unified GSAP + ScrollTrigger Animations Across All Frontend Pages
+function initSifitGsapAnimations() {
+    if (typeof gsap === 'undefined') {
+        document.documentElement.classList.remove('sifit-anim-prep');
+        return;
+    }
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+        document.documentElement.classList.remove('sifit-anim-prep');
+        return;
+    }
+
+    if (typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+    }
+
+    var mainContent = document.getElementById('sifit-main-content');
+
+    var getSectionItems = function(section) {
+        var nodes = section.querySelectorAll(':scope > .container > *:not(.row), :scope > .container > .row > [class*="col-"], :scope .accordion-box > .accordion-block');
+        var items = [];
+        for (var i = 0; i < nodes.length; i++) {
+            var el = nodes[i];
+            if (el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE') {
+                items.push(el);
+            }
+        }
+        return items;
+    };
+
+    var contentSections = document.querySelectorAll(
+        '#sifit-main-content > section:not(.sifit-hero-banner):not(.breadcrumb-area):not(.sifit-profile-banner)'
+    );
+
+    var heroTargets = document.querySelectorAll('.sifit-hero-banner .sifit-hero-left, .sifit-hero-banner .sifit-hero-card');
+    var initialScrollSections = [];
+    var deferredSections = [];
+
+    for (var s = 0; s < contentSections.length; s++) {
+        var section = contentSections[s];
+        var items = getSectionItems(section);
+        if (!items.length) {
+            continue;
+        }
+
+        var rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+            initialScrollSections.push({ section: section, items: items });
+        } else {
+            deferredSections.push({ section: section, items: items });
+        }
+    }
+
+    if (mainContent) {
+        gsap.set(mainContent, { opacity: 0, y: 10 });
+    }
+    document.documentElement.classList.remove('sifit-anim-prep');
+    if (heroTargets.length) {
+        gsap.set(heroTargets, { opacity: 0, y: 20 });
+    }
+    initialScrollSections.forEach(function(group) {
+        gsap.set(group.items, { opacity: 0, y: 20 });
     });
-    wow.init();
+
+    if (typeof ScrollTrigger !== 'undefined') {
+        deferredSections.forEach(function(group) {
+            gsap.set(group.items, { opacity: 0, y: 22 });
+            ScrollTrigger.create({
+                trigger: group.section,
+                start: 'top 88%',
+                once: true,
+                onEnter: function() {
+                    gsap.to(group.items, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.55,
+                        stagger: 0.08,
+                        ease: 'power2.out',
+                        clearProps: 'transform,opacity'
+                    });
+                }
+            });
+        });
+    } else {
+        deferredSections.forEach(function(group) {
+            gsap.set(group.items, { opacity: 1, y: 0 });
+        });
+    }
+
+    requestAnimationFrame(function() {
+        var tl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform,opacity' } });
+
+        if (mainContent) {
+            tl.to(mainContent, {
+                opacity: 1,
+                y: 0,
+                duration: 0.45
+            }, 0);
+        }
+
+        if (heroTargets.length) {
+            tl.to(heroTargets, {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                stagger: 0.1
+            }, 0.05);
+        }
+
+        initialScrollSections.forEach(function(group, idx) {
+            tl.to(group.items, {
+                opacity: 1,
+                y: 0,
+                duration: 0.52,
+                stagger: 0.07
+            }, idx === 0 && !heroTargets.length ? 0.08 : '-=0.35');
+        });
+    });
 }
 
+// Subtle GSAP Micro-Interactions on Navbar Dropdowns & Primary Buttons
+function initSifitMicroInteractions() {
+    if (typeof gsap === 'undefined') {
+        return;
+    }
 
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+        return;
+    }
+
+    if (window.innerWidth >= 992) {
+        var dropdownItems = document.querySelectorAll('.mainmenu-area .main-menu .navigation > li.dropdown');
+        dropdownItems.forEach(function(item) {
+            if (item.dataset.sifitBound) {
+                return;
+            }
+            item.dataset.sifitBound = '1';
+            var menu = item.querySelector('ul');
+            if (!menu) {
+                return;
+            }
+            item.addEventListener('mouseenter', function() {
+                gsap.fromTo(menu, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out', clearProps: 'transform,opacity' });
+            });
+        });
+    }
+
+    var buttons = document.querySelectorAll('.sifit-btn-hero-primary, .sifit-btn-skm-primary, .sifit-about-btn-primary, .sifit-btn-helpdesk-primary, .sifit-hero-search-btn');
+    buttons.forEach(function(btn) {
+        if (btn.dataset.sifitBound) {
+            return;
+        }
+        btn.dataset.sifitBound = '1';
+        btn.addEventListener('mouseenter', function() {
+            gsap.to(btn, { y: -1, duration: 0.18, ease: 'power2.out' });
+        });
+        btn.addEventListener('mouseleave', function() {
+            gsap.to(btn, { y: 0, duration: 0.18, ease: 'power2.out', clearProps: 'transform' });
+        });
+    });
+}
+
+// Smooth PJAX + GSAP Page Transition on Main Content Only (Zero Full Reload Lag)
+function initSifitPageTransitions() {
+    if (typeof gsap === 'undefined' || !window.fetch || !window.DOMParser || !window.history || !window.history.pushState) {
+        return;
+    }
+
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+        return;
+    }
+
+    var mainContent = document.getElementById('sifit-main-content');
+    if (!mainContent) {
+        return;
+    }
+
+    var isPublicPjaxPath = function(pathname) {
+        return pathname === '/' ||
+            pathname === '/home' ||
+            pathname.indexOf('/about') === 0 ||
+            pathname.indexOf('/berita') === 0 ||
+            pathname.indexOf('/galeri') === 0 ||
+            pathname === '/kontak' ||
+            pathname.indexOf('/informasi-obat') === 0 ||
+            pathname.indexOf('/obat') === 0;
+    };
+
+    var updateActiveNav = function(pathname) {
+        var navItems = document.querySelectorAll('.mainmenu-area .main-menu .navigation > li');
+        navItems.forEach(function(li) {
+            li.classList.remove('current');
+            var link = li.querySelector('a');
+            if (!link) {
+                return;
+            }
+            var href = link.getAttribute('href') || '';
+            var path = '';
+            try {
+                path = new URL(href, window.location.origin).pathname;
+            } catch (err) {
+                return;
+            }
+
+            if ((pathname === '/' || pathname === '/home') && (path === '/' || path === '/home')) {
+                li.classList.add('current');
+            } else if (pathname.indexOf('/about') === 0 && path.indexOf('/about') === 0) {
+                li.classList.add('current');
+            } else if ((pathname.indexOf('/berita') === 0 || pathname.indexOf('/informasi-obat') === 0) && path.indexOf('/berita') === 0) {
+                li.classList.add('current');
+            } else if (pathname.indexOf('/galeri') === 0 && path.indexOf('/galeri') === 0) {
+                li.classList.add('current');
+            } else if (pathname === '/kontak' && path === '/kontak') {
+                li.classList.add('current');
+            }
+        });
+
+        var collapsedNav = document.querySelector('.mainmenu-area .navbar-collapse.in');
+        if (collapsedNav && window.jQuery) {
+            jQuery(collapsedNav).collapse('hide');
+        }
+    };
+
+    var isNavigating = false;
+
+    var navigateSmoothly = function(targetUrl, pushToHistory) {
+        if (isNavigating) {
+            return;
+        }
+        isNavigating = true;
+
+        var fadeOutPromise = new Promise(function(resolve) {
+            gsap.to(mainContent, {
+                opacity: 0,
+                y: -8,
+                duration: 0.24,
+                ease: 'power2.inOut',
+                onComplete: resolve
+            });
+        });
+
+        var fetchPromise = fetch(targetUrl, {
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
+            credentials: 'same-origin'
+        }).then(function(response) {
+            if (!response.ok) {
+                throw new Error('HTTP ' + response.status);
+            }
+            var finalUrl = new URL(response.url, window.location.origin);
+            if (finalUrl.origin !== window.location.origin || !isPublicPjaxPath(finalUrl.pathname)) {
+                window.location.href = response.url;
+                return null;
+            }
+            return response.text().then(function(html) {
+                return { html: html, finalUrl: finalUrl };
+            });
+        });
+
+        Promise.all([fadeOutPromise, fetchPromise]).then(function(results) {
+            var payload = results[1];
+            if (!payload) {
+                return;
+            }
+
+            var parser = new DOMParser();
+            var doc = parser.parseFromString(payload.html, 'text/html');
+            var nextMain = doc.getElementById('sifit-main-content');
+
+            if (!nextMain) {
+                window.location.href = targetUrl;
+                return;
+            }
+
+            if (typeof ScrollTrigger !== 'undefined') {
+                ScrollTrigger.getAll().forEach(function(trigger) {
+                    trigger.kill();
+                });
+            }
+
+            document.title = doc.title || document.title;
+            mainContent.innerHTML = nextMain.innerHTML;
+
+            if (pushToHistory) {
+                window.history.pushState({ sifitPjax: true, url: payload.finalUrl.href }, '', payload.finalUrl.href);
+            }
+
+            updateActiveNav(payload.finalUrl.pathname);
+
+            if (payload.finalUrl.hash) {
+                var hashTarget = document.querySelector(payload.finalUrl.hash);
+                if (hashTarget) {
+                    hashTarget.scrollIntoView();
+                } else {
+                    window.scrollTo(0, 0);
+                }
+            } else {
+                window.scrollTo(0, 0);
+            }
+
+            if (typeof accordion === 'function') {
+                accordion();
+            }
+            if (typeof tooltip === 'function') {
+                tooltip();
+            }
+
+            initSifitGsapAnimations();
+            initSifitMicroInteractions();
+            isNavigating = false;
+        }).catch(function() {
+            window.location.href = targetUrl;
+        });
+    };
+
+    window.history.replaceState({ sifitPjax: true, url: window.location.href }, '', window.location.href);
+
+    window.addEventListener('popstate', function(event) {
+        if (event.state && event.state.sifitPjax) {
+            navigateSmoothly(window.location.href, false);
+        } else if (isPublicPjaxPath(window.location.pathname)) {
+            navigateSmoothly(window.location.href, false);
+        }
+    });
+
+    document.addEventListener('click', function(e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+            return;
+        }
+
+        var link = e.target.closest('a[href]');
+        if (!link) {
+            return;
+        }
+
+        var href = link.getAttribute('href');
+        if (!href || href.charAt(0) === '#' || link.getAttribute('target') === '_blank' || link.hasAttribute('download')) {
+            return;
+        }
+        if (href.indexOf('mailto:') === 0 || href.indexOf('tel:') === 0 || href.indexOf('javascript:') === 0) {
+            return;
+        }
+        if (link.hasAttribute('data-toggle') || link.hasAttribute('data-bs-toggle') || link.hasAttribute('onclick')) {
+            return;
+        }
+
+        var destination;
+        try {
+            destination = new URL(link.href, window.location.origin);
+        } catch (err) {
+            return;
+        }
+
+        if (destination.origin !== window.location.origin || !isPublicPjaxPath(destination.pathname)) {
+            return;
+        }
+        if (destination.pathname === window.location.pathname && destination.search === window.location.search && destination.hash) {
+            return;
+        }
+
+        e.preventDefault();
+        navigateSmoothly(destination.href, true);
+    });
+}
 
 // Dom Ready Function
 jQuery(document).ready(function () {
 	(function ($) {
         // add your functions
+        initSifitGsapAnimations ();
+        initSifitMicroInteractions ();
+        initSifitPageTransitions ();
         revolutionSliderActiver ();
         mainmenu ();
         scrollToTop ();

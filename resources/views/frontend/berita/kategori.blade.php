@@ -41,11 +41,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-folder-open" style="color: var(--sifit-accent);"></i> Kategori Warta & Informasi</h1>
                 <p>Klasifikasi topik berita dan siaran resmi Dinas Kesehatan Provinsi Riau</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>

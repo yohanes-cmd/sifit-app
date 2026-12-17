@@ -12,7 +12,7 @@
 
             {{-- SISI KIRI: INTRODUKSI & PENCARIAN CEPAT --}}
             <div class="col-lg-7 col-md-7 col-sm-12">
-                <div class="sifit-hero-left wow fadeInLeft" data-wow-duration="0.9s" data-wow-delay="0.1s">
+                <div class="sifit-hero-left">
                     <span class="sifit-hero-badge">
                         <i class="fa fa-shield"></i> Portal Resmi Dinas Kesehatan Provinsi Riau
                     </span>
@@ -44,7 +44,7 @@
 
                     {{-- TAG PENCARIAN POPULER --}}
                     <div class="sifit-hero-tags">
-                        <span><i class="fa fa-fire"></i> Info Populer:</span>
+                        <span class="sifit-hero-tags-label"><i class="fa fa-compass"></i> Akses Cepat:</span>
                         <a href="{{ route('frontend.informasi-obat') }}" class="sifit-hero-tag">Panduan DAGUSIBU</a>
                         <a href="{{ route('frontend.galeri') }}" class="sifit-hero-tag">Galeri Kegiatan</a>
                         <a href="{{ route('frontend.about.faq') }}" class="sifit-hero-tag">Tanya Jawab (FAQ)</a>
@@ -55,7 +55,7 @@
 
             {{-- SISI KANAN: KARTU IDENTITAS RESMI & STATISTIK SIFIT --}}
             <div class="col-lg-5 col-md-5 col-sm-12">
-                <div class="sifit-hero-card wow fadeInRight" data-wow-duration="0.9s" data-wow-delay="0.2s">
+                <div class="sifit-hero-card">
                     <div class="sifit-hero-card-header">
                         <div class="sifit-hero-card-logo-badge">
                             <img src="{{ asset('assets/images/logo-sifit.png') }}" alt="Logo SIFIT" class="sifit-hero-card-logo">
@@ -108,7 +108,7 @@
      ========================================================================== --}}
 <section style="padding: 55px 0 45px; background: #ffffff;">
     <div class="container">
-        <div class="sifit-section-header wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+        <div class="sifit-section-header">
             <span class="sifit-section-tag">Layanan Terpadu</span>
             <h2 class="sifit-section-title">Empat Pilar Utama Layanan SIFIT</h2>
             <p class="sifit-section-subtitle">Akses informasi dan fasilitas kefarmasian yang terstruktur dan terpercaya bagi masyarakat.</p>
@@ -117,7 +117,7 @@
 
         <div class="row" style="display: flex; flex-wrap: wrap;">
             {{-- PILAR 1: INFORMASI OBAT --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.15s" style="display: flex; margin-bottom: 25px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
                 <div class="sifit-service-card">
                     <div class="sifit-service-icon-box">
                         <i class="fa fa-medkit"></i>
@@ -131,7 +131,7 @@
             </div>
 
             {{-- PILAR 2: EDUKASI PENGGUNAAN OBAT --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.25s" style="display: flex; margin-bottom: 25px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
                 <div class="sifit-service-card">
                     <div class="sifit-service-icon-box">
                         <i class="fa fa-book"></i>
@@ -145,7 +145,7 @@
             </div>
 
             {{-- PILAR 3: BERITA & INFORMASI --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.35s" style="display: flex; margin-bottom: 25px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
                 <div class="sifit-service-card">
                     <div class="sifit-service-icon-box">
                         <i class="fa fa-newspaper-o"></i>
@@ -159,7 +159,7 @@
             </div>
 
             {{-- PILAR 4: GALERI KEGIATAN --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.45s" style="display: flex; margin-bottom: 25px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
                 <div class="sifit-service-card">
                     <div class="sifit-service-icon-box">
                         <i class="fa fa-picture-o"></i>
@@ -180,7 +180,7 @@
      ========================================================================== --}}
 <section style="padding: 55px 0 50px; background: #f8fafc; border-top: 1px solid var(--sifit-border); border-bottom: 1px solid var(--sifit-border);">
     <div class="container">
-        <div class="sifit-section-header wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+        <div class="sifit-section-header">
             <span class="sifit-section-tag">Galeri Kegiatan</span>
             <h2 class="sifit-section-title">Dokumentasi & Galeri Kegiatan Terbaru</h2>
             <p class="sifit-section-subtitle">Dokumentasi foto dan video rangkaian pelayanan kefarmasian Dinas Kesehatan Pemerintah Provinsi Riau.</p>
@@ -189,7 +189,7 @@
 
         <div class="row" style="display: flex; flex-wrap: wrap;">
             @forelse($latestGalleries as $index => $item)
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="{{ 0.1 + ($index * 0.1) }}s" style="display: flex; margin-bottom: 25px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
                     <div class="sifit-card" style="width: 100%; display: flex; flex-direction: column; background: #ffffff; border: 1px solid var(--sifit-border); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(17,85,102,0.04);">
                         
                         {{-- FRAME MEDIA --}}
@@ -254,7 +254,7 @@
             @endforelse
         </div>
 
-        <div class="text-center wow fadeInUp" data-wow-delay="0.3s" style="margin-top: 20px;">
+        <div class="text-center" style="margin-top: 20px;">
             <a href="{{ route('frontend.galeri') }}" class="thm-btn" style="padding: 12px 30px; font-size: 14px; font-weight: 700;">
                 <i class="fa fa-th-large"></i> Lihat Seluruh Galeri (Foto & Video)
             </a>
@@ -267,7 +267,7 @@
      ========================================================================== --}}
 <section class="sifit-dagusibu-section">
     <div class="container">
-        <div class="sifit-section-header wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+        <div class="sifit-section-header">
             <span class="sifit-section-tag">Edukasi Farmasi</span>
             <h2 class="sifit-section-title">Panduan Cerdas Pengelolaan & Penggunaan Obat</h2>
             <p class="sifit-section-subtitle">Pedoman resmi tata kelola obat yang benar untuk keamanan dan kesehatan keluarga Anda.</p>
@@ -276,7 +276,7 @@
 
         <div class="row">
             {{-- STEP 1: DAPATKAN --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.15s" style="margin-bottom: 20px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 20px;">
                 <div class="sifit-step-card">
                     <span class="sifit-step-num">01</span>
                     <span class="sifit-step-badge">DAPATKAN</span>
@@ -286,7 +286,7 @@
             </div>
 
             {{-- STEP 2: GUNAKAN --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.25s" style="margin-bottom: 20px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 20px;">
                 <div class="sifit-step-card">
                     <span class="sifit-step-num">02</span>
                     <span class="sifit-step-badge">GUNAKAN</span>
@@ -296,7 +296,7 @@
             </div>
 
             {{-- STEP 3: SIMPAN --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.35s" style="margin-bottom: 20px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 20px;">
                 <div class="sifit-step-card">
                     <span class="sifit-step-num">03</span>
                     <span class="sifit-step-badge">SIMPAN</span>
@@ -306,7 +306,7 @@
             </div>
 
             {{-- STEP 4: BUANG --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.45s" style="margin-bottom: 20px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="margin-bottom: 20px;">
                 <div class="sifit-step-card">
                     <span class="sifit-step-num">04</span>
                     <span class="sifit-step-badge">BUANG</span>
@@ -316,7 +316,7 @@
             </div>
         </div>
 
-        <div class="text-center wow fadeInUp" data-wow-delay="0.3s" style="margin-top: 15px;">
+        <div class="text-center" style="margin-top: 15px;">
             <a href="{{ route('frontend.informasi-obat') }}" class="btn-style-two" style="padding: 10px 24px; font-size: 13px; font-weight: 700; text-decoration: none;">
                 <i class="fa fa-book"></i> Baca Panduan Lengkap Penggunaan Obat
             </a>
@@ -329,7 +329,7 @@
      ========================================================================== --}}
 <section style="padding: 55px 0 45px; background: #ffffff;">
     <div class="container">
-        <div class="sifit-section-header wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+        <div class="sifit-section-header">
             <span class="sifit-section-tag">Berita & Publikasi</span>
             <h2 class="sifit-section-title">Berita & Informasi Farmasi Terkini</h2>
             <p class="sifit-section-subtitle">Informasi terbaru, kebijakan kesehatan, dan publikasi resmi dari Dinas Kesehatan Provinsi Riau.</p>
@@ -338,7 +338,7 @@
 
         <div class="row">
             @forelse($latestNews as $index => $item)
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="{{ 0.15 + ($index * 0.12) }}s" style="margin-bottom: 30px;">
+                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="margin-bottom: 30px;">
                     <div class="single-blog-item" style="border: 1px solid var(--sifit-border); border-radius: 12px; overflow: hidden; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                         <div class="img-holder" style="height: 200px; overflow: hidden; position: relative;">
                             @php
@@ -392,7 +392,7 @@
             @endforelse
         </div>
 
-        <div class="text-center wow fadeInUp" data-wow-delay="0.3s" style="margin-top: 10px;">
+        <div class="text-center" style="margin-top: 10px;">
             <a href="{{ route('frontend.berita') }}" class="btn-style-two" style="padding: 10px 24px; font-size: 13px; font-weight: 700; text-decoration: none;">
                 <i class="fa fa-newspaper-o"></i> Lihat Semua Berita & Informasi
             </a>
@@ -406,7 +406,7 @@
 <section style="padding: 40px 0 36px; background: #f8fafc; border-top: 1px solid var(--sifit-border);">
     <div class="container">
         {{-- SECTION HEADER --}}
-        <div class="sifit-section-header wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s" style="margin-bottom: 24px;">
+        <div class="sifit-section-header" style="margin-bottom: 24px;">
             <span class="sifit-section-tag">Keunggulan Layanan</span>
             <h2 class="sifit-section-title">Fitur & Keunggulan Sistem SIFIT</h2>
             <p class="sifit-section-subtitle">Layanan informasi farmasi berbasis data terverifikasi dan transparansi publik Pemerintah Provinsi Riau.</p>
@@ -416,7 +416,7 @@
         {{-- 4 FITUR DALAM 4 KOLOM PRESISI (TINGGI SAMA RATA / EQUAL HEIGHT) --}}
         <div class="row" style="display: flex; flex-wrap: wrap;">
             {{-- ITEM 1 --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.1s" style="display: flex; margin-bottom: 16px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 16px;">
                 <div class="sifit-feature-card-compact" style="background: #ffffff; border: 1px solid var(--sifit-border); border-radius: 10px; padding: 20px 18px; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.03); transition: transform 0.2s ease, box-shadow 0.2s ease;">
                     <div style="width: 42px; height: 42px; border-radius: 8px; background: #f0fdfa; color: var(--sifit-primary); display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 12px; border: 1px solid rgba(77,182,172,0.3); flex-shrink: 0;">
                         <i class="fa fa-check-square-o"></i>
@@ -427,7 +427,7 @@
             </div>
 
             {{-- ITEM 2 --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.18s" style="display: flex; margin-bottom: 16px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 16px;">
                 <div class="sifit-feature-card-compact" style="background: #ffffff; border: 1px solid var(--sifit-border); border-radius: 10px; padding: 20px 18px; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.03); transition: transform 0.2s ease, box-shadow 0.2s ease;">
                     <div style="width: 42px; height: 42px; border-radius: 8px; background: #f0fdfa; color: var(--sifit-primary); display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 12px; border: 1px solid rgba(77,182,172,0.3); flex-shrink: 0;">
                         <i class="fa fa-search"></i>
@@ -438,7 +438,7 @@
             </div>
 
             {{-- ITEM 3 --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.26s" style="display: flex; margin-bottom: 16px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 16px;">
                 <div class="sifit-feature-card-compact" style="background: #ffffff; border: 1px solid var(--sifit-border); border-radius: 10px; padding: 20px 18px; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.03); transition: transform 0.2s ease, box-shadow 0.2s ease;">
                     <div style="width: 42px; height: 42px; border-radius: 8px; background: #f0fdfa; color: var(--sifit-primary); display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 12px; border: 1px solid rgba(77,182,172,0.3); flex-shrink: 0;">
                         <i class="fa fa-cubes"></i>
@@ -449,7 +449,7 @@
             </div>
 
             {{-- ITEM 4 --}}
-            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.34s" style="display: flex; margin-bottom: 16px;">
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 16px;">
                 <div class="sifit-feature-card-compact" style="background: #ffffff; border: 1px solid var(--sifit-border); border-radius: 10px; padding: 20px 18px; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.03); transition: transform 0.2s ease, box-shadow 0.2s ease;">
                     <div style="width: 42px; height: 42px; border-radius: 8px; background: #f0fdfa; color: var(--sifit-primary); display: flex; align-items: center; justify-content: center; font-size: 17px; margin-bottom: 12px; border: 1px solid rgba(77,182,172,0.3); flex-shrink: 0;">
                         <i class="fa fa-shield"></i>
@@ -463,11 +463,112 @@
 </section>
 
 {{-- ==========================================================================
+     6B. BANNER SKM (SURVEI KEPUASAN MASYARAKAT)
+     ========================================================================== --}}
+@if(($siteSettings['skm_aktif'] ?? '1') === '1')
+    @php
+        $skmBadge = !empty($siteSettings['skm_badge']) ? $siteSettings['skm_badge'] : 'Survei Kepuasan Masyarakat (SKM)';
+        $skmJudul = !empty($siteSettings['skm_judul']) ? $siteSettings['skm_judul'] : 'Nilai Kualitas Pelayanan Kami Melalui Survei Kepuasan Masyarakat';
+        $skmDeskripsi = !empty($siteSettings['skm_deskripsi']) ? $siteSettings['skm_deskripsi'] : 'Partisipasi Anda dalam mengisi Survei Kepuasan Masyarakat (SKM) sangat berarti untuk peningkatan transparansi, kecepatan, dan mutu pelayanan kefarmasian Dinas Kesehatan Provinsi Riau.';
+        $skmLabelTombol = !empty($siteSettings['skm_label_tombol']) ? $siteSettings['skm_label_tombol'] : 'Isi Survei Kepuasan (SKM)';
+        $skmLinkUrl = !empty($siteSettings['skm_link_url']) ? $siteSettings['skm_link_url'] : null;
+        $skmTargetUrl = $skmLinkUrl ?: route('frontend.contact');
+        $skmNilaiIkm = $siteSettings['skm_nilai_ikm'] ?? '90.50';
+        $skmPredikat = $siteSettings['skm_predikat'] ?? 'Sangat Baik';
+        $skmPeriode = $siteSettings['skm_periode'] ?? ('Periode Tahun ' . date('Y'));
+        $skmGambarPath = $siteSettings['skm_gambar'] ?? null;
+        $skmGambarUrl = ($skmGambarPath && file_exists(public_path('storage/' . $skmGambarPath)))
+            ? asset('storage/' . $skmGambarPath)
+            : null;
+    @endphp
+    <section id="skm-banner" class="sifit-skm-section">
+        <div class="container">
+            <div class="sifit-skm-card">
+                <div class="sifit-skm-left">
+                    <span class="sifit-skm-badge">
+                        <i class="fa fa-check-square-o"></i> {{ $skmBadge }}
+                    </span>
+
+                    <h2 class="sifit-skm-title">{{ $skmJudul }}</h2>
+
+                    <p class="sifit-skm-desc">{{ $skmDeskripsi }}</p>
+
+                    <div class="sifit-skm-actions">
+                        <a
+                            href="{{ $skmTargetUrl }}"
+                            @if($skmLinkUrl) target="_blank" rel="noopener noreferrer" @endif
+                            class="sifit-btn-skm-primary"
+                        >
+                            <i class="fa fa-pencil-square-o"></i>
+                            <span>{{ $skmLabelTombol }}</span>
+                            <i class="fa {{ $skmLinkUrl ? 'fa-external-link' : 'fa-arrow-right' }}"></i>
+                        </a>
+
+                        <span class="sifit-skm-note">
+                            <i class="fa fa-shield"></i> Pengisian singkat &amp; mendukung mutu pelayanan publik
+                        </span>
+                    </div>
+                </div>
+
+                <div class="sifit-skm-right">
+                    @if($skmGambarUrl)
+                        <a
+                            href="{{ $skmTargetUrl }}"
+                            @if($skmLinkUrl) target="_blank" rel="noopener noreferrer" @endif
+                            style="text-decoration: none; display: block;"
+                        >
+                            <div class="sifit-skm-image-box">
+                                <img src="{{ $skmGambarUrl }}" alt="{{ $skmJudul }}">
+                                <div class="sifit-skm-image-caption">
+                                    <i class="fa fa-qrcode"></i>
+                                    <span>
+                                        @if(!empty($skmNilaiIkm))
+                                            IKM {{ $skmNilaiIkm }} ({{ $skmPredikat ?: 'Terakreditasi' }})
+                                        @else
+                                            Klik atau pindai untuk mengisi survei
+                                        @endif
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    @elseif(!empty($skmNilaiIkm))
+                        <div class="sifit-skm-score-box">
+                            <div class="sifit-skm-score-label">Indeks Kepuasan Masyarakat</div>
+                            <div class="sifit-skm-score-value">{{ $skmNilaiIkm }}</div>
+                            <div class="sifit-skm-stars" aria-hidden="true">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                            @if(!empty($skmPredikat))
+                                <span class="sifit-skm-predikat">{{ $skmPredikat }}</span>
+                            @endif
+                            @if(!empty($skmPeriode))
+                                <p class="sifit-skm-periode">{{ $skmPeriode }}</p>
+                            @endif
+                        </div>
+                    @else
+                        <div class="sifit-skm-score-box">
+                            <div class="sifit-skm-score-label">Evaluasi Layanan Publik</div>
+                            <div class="sifit-skm-score-value" style="font-size: 28px; margin: 10px 0;">SKM SIFIT</div>
+                            <span class="sifit-skm-predikat">Transparan &amp; Partisipatif</span>
+                            <p class="sifit-skm-periode" style="margin-top: 8px;">Dinas Kesehatan Provinsi Riau</p>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
+@endif
+
+{{-- ==========================================================================
      7. HELPDESK & CALL TO ACTION (MENGGANTIKAN GAMBAR 210x60 / AWARDS LAMA)
      ========================================================================== --}}
 <section class="sifit-helpdesk-banner">
     <div class="container">
-        <div class="sifit-helpdesk-content wow fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+        <div class="sifit-helpdesk-content">
             <div class="sifit-helpdesk-info">
                 <h2>Butuh Bantuan atau Informasi Layanan Farmasi?</h2>
                 <p>

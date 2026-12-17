@@ -101,11 +101,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-info-circle" style="color: var(--sifit-accent);"></i> Panduan Informasi Obat & DAGUSIBU</h1>
                 <p>Pedoman resmi penggunaan, ketersediaan, dan regulasi kefarmasian Provinsi Riau</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -123,7 +123,7 @@
     <div class="container">
 
         {{-- BAGIAN 1: PENGANTAR RESMI (Compact Unified Card) --}}
-        <div class="sifit-info-intro-card wow fadeInUp" data-wow-delay="0.05s">
+        <div class="sifit-info-intro-card">
             <div class="row" style="display: flex; align-items: center; flex-wrap: wrap;">
                 
                 {{-- Kolom Kiri: Kredensial --}}
@@ -197,7 +197,7 @@
             </div>
 
             <div class="row" style="display: flex; flex-wrap: wrap;">
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.05s" style="display: flex; margin-bottom: 12px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 12px;">
                     <div class="sifit-feature-card" style="width: 100%;">
                         <div class="sifit-feature-icon">
                             <i class="fa fa-medkit"></i>
@@ -209,7 +209,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.1s" style="display: flex; margin-bottom: 12px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 12px;">
                     <div class="sifit-feature-card" style="width: 100%;">
                         <div class="sifit-feature-icon">
                             <i class="fa fa-th-list"></i>
@@ -221,7 +221,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.15s" style="display: flex; margin-bottom: 12px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 12px;">
                     <div class="sifit-feature-card" style="width: 100%;">
                         <div class="sifit-feature-icon">
                             <i class="fa fa-tag"></i>
@@ -233,7 +233,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.2s" style="display: flex; margin-bottom: 12px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 12px;">
                     <div class="sifit-feature-card" style="width: 100%;">
                         <div class="sifit-feature-icon">
                             <i class="fa fa-cubes"></i>
@@ -245,7 +245,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.25s" style="display: flex; margin-bottom: 12px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 12px;">
                     <div class="sifit-feature-card" style="width: 100%;">
                         <div class="sifit-feature-icon">
                             <i class="fa fa-balance-scale"></i>
@@ -257,7 +257,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.3s" style="display: flex; margin-bottom: 12px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 12px;">
                     <div class="sifit-feature-card" style="width: 100%;">
                         <div class="sifit-feature-icon">
                             <i class="fa fa-file-text-o"></i>
@@ -275,7 +275,7 @@
         <div class="row">
             
             {{-- Panduan Cara Mencari --}}
-            <div class="col-lg-6 col-md-6 col-sm-12 wow fadeInLeft" data-wow-delay="0.1s" style="margin-bottom: 16px;">
+            <div class="col-lg-6 col-md-6 col-sm-12" style="margin-bottom: 16px;">
                 <div class="sifit-guide-card">
                     <h3 style="font-size: 16px; font-weight: 800; color: var(--sifit-primary); margin: 0 0 8px; display: flex; align-items: center; gap: 8px;">
                         <i class="fa fa-info-circle" style="color: var(--sifit-accent);"></i> Akses Layanan & Informasi
@@ -315,7 +315,7 @@
             </div>
 
             {{-- Perhatian & Ketentuan Keamanan --}}
-            <div class="col-lg-6 col-md-6 col-sm-12 wow fadeInRight" data-wow-delay="0.15s" style="margin-bottom: 16px;">
+            <div class="col-lg-6 col-md-6 col-sm-12" style="margin-bottom: 16px;">
                 <div class="sifit-guide-card">
                     <h3 style="font-size: 16px; font-weight: 800; color: #991b1b; margin: 0 0 8px; display: flex; align-items: center; gap: 8px;">
                         <i class="fa fa-exclamation-triangle" style="color: #dc2626;"></i> Perhatian & Keamanan Pasien

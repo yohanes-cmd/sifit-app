@@ -111,6 +111,53 @@ class FrontendContentSeeder extends Seeder
                 'group' => 'kontak',
                 'label' => 'URL Embed Google Maps',
             ],
+
+            // BANNER SKM (SURVEI KEPUASAN MASYARAKAT)
+            'skm_aktif' => [
+                'value' => '1',
+                'group' => 'skm',
+                'label' => 'Status Aktif Banner SKM',
+            ],
+            'skm_badge' => [
+                'value' => 'Survei Kepuasan Masyarakat (SKM)',
+                'group' => 'skm',
+                'label' => 'Badge Banner SKM',
+            ],
+            'skm_judul' => [
+                'value' => 'Nilai Kualitas Pelayanan Kami Melalui Survei Kepuasan Masyarakat',
+                'group' => 'skm',
+                'label' => 'Judul Banner SKM',
+            ],
+            'skm_deskripsi' => [
+                'value' => 'Partisipasi Anda dalam mengisi Survei Kepuasan Masyarakat (SKM) sangat berarti untuk peningkatan transparansi, kecepatan, dan mutu pelayanan kefarmasian Dinas Kesehatan Provinsi Riau.',
+                'group' => 'skm',
+                'label' => 'Deskripsi Banner SKM',
+            ],
+            'skm_nilai_ikm' => [
+                'value' => '90.50',
+                'group' => 'skm',
+                'label' => 'Nilai IKM Terakhir',
+            ],
+            'skm_predikat' => [
+                'value' => 'Sangat Baik',
+                'group' => 'skm',
+                'label' => 'Predikat Mutu Pelayanan',
+            ],
+            'skm_periode' => [
+                'value' => 'Periode Tahun '.date('Y'),
+                'group' => 'skm',
+                'label' => 'Periode Penilaian SKM',
+            ],
+            'skm_label_tombol' => [
+                'value' => 'Isi Survei Kepuasan (SKM)',
+                'group' => 'skm',
+                'label' => 'Teks Tombol CTA SKM',
+            ],
+            'skm_link_url' => [
+                'value' => '',
+                'group' => 'skm',
+                'label' => 'URL Tautan Survei SKM',
+            ],
         ];
 
         foreach ($settings as $key => $data) {

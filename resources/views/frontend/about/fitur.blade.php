@@ -6,11 +6,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-th-large" style="color: var(--sifit-accent);"></i> Fitur Layanan SIFIT</h1>
                 <p>Eksplorasi modul dan kemudahan pengelolaan data farmasi Dinas Kesehatan Provinsi Riau</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -26,7 +26,7 @@
 <section class="medical-departments-area" style="padding: 45px 0 35px; background: #ffffff;">
     <div class="container">
 
-        <div class="sec-title wow fadeInUp" data-wow-delay="0.2s" style="margin-bottom: 30px;">
+        <div class="sec-title" style="margin-bottom: 30px;">
             <h1>Fitur Utama SIFIT</h1>
             <span class="border"></span>
             <p style="margin-top: 8px;">
@@ -37,7 +37,7 @@
         <div class="row" style="display: flex; flex-wrap: wrap;">
 
             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
-                <div class="single-item text-center wow fadeInUp" data-wow-delay="0.2s" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
+                <div class="single-item text-center" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
                     <div class="iocn-holder" style="height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; background: rgba(17, 85, 102, 0.05); border-radius: 8px;">
                         <span class="fa fa-medkit" style="font-size: 60px; line-height: 1; color: #115566;"></span>
                     </div>
@@ -51,7 +51,7 @@
             </div>
 
             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
-                <div class="single-item text-center wow fadeInUp" data-wow-delay="0.3s" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
+                <div class="single-item text-center" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
                     <div class="iocn-holder" style="height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; background: rgba(17, 85, 102, 0.05); border-radius: 8px;">
                         <span class="fa fa-folder-open" style="font-size: 60px; line-height: 1; color: #115566;"></span>
                     </div>
@@ -65,7 +65,7 @@
             </div>
 
             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
-                <div class="single-item text-center wow fadeInUp" data-wow-delay="0.4s" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
+                <div class="single-item text-center" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
                     <div class="iocn-holder" style="height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; background: rgba(17, 85, 102, 0.05); border-radius: 8px;">
                         <span class="fa fa-search" style="font-size: 60px; line-height: 1; color: #115566;"></span>
                     </div>
@@ -79,7 +79,7 @@
             </div>
 
             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
-                <div class="single-item text-center wow fadeInUp" data-wow-delay="0.5s" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
+                <div class="single-item text-center" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
                     <div class="iocn-holder" style="height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; background: rgba(17, 85, 102, 0.05); border-radius: 8px;">
                         <span class="fa fa-cubes" style="font-size: 60px; line-height: 1; color: #115566;"></span>
                     </div>
@@ -93,7 +93,7 @@
             </div>
 
             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
-                <div class="single-item text-center wow fadeInUp" data-wow-delay="0.6s" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
+                <div class="single-item text-center" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
                     <div class="iocn-holder" style="height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; background: rgba(17, 85, 102, 0.05); border-radius: 8px;">
                         <span class="fa fa-newspaper-o" style="font-size: 60px; line-height: 1; color: #115566;"></span>
                     </div>
@@ -107,7 +107,7 @@
             </div>
 
             <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 25px;">
-                <div class="single-item text-center wow fadeInUp" data-wow-delay="0.7s" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
+                <div class="single-item text-center" style="width: 100%; min-height: 300px; padding: 28px 22px; margin: 0; border: 1px solid #e2e8f0; border-radius: 8px; display: flex; flex-direction: column; background: #ffffff;">
                     <div class="iocn-holder" style="height: 110px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; background: rgba(17, 85, 102, 0.05); border-radius: 8px;">
                         <span class="fa fa-picture-o" style="font-size: 60px; line-height: 1; color: #115566;"></span>
                     </div>
@@ -128,7 +128,7 @@
 <section class="service-area" style="padding: 50px 0 60px; background: #f8fafc;">
     <div class="container">
 
-        <div class="sec-title wow fadeInUp" data-wow-delay="0.2s" style="margin-bottom: 30px;">
+        <div class="sec-title" style="margin-bottom: 30px;">
             <h1>Kemudahan Menggunakan SIFIT</h1>
             <span class="border"></span>
             <p style="margin-top: 8px;">
@@ -139,7 +139,7 @@
         <div class="row" style="display: flex; align-items: center; flex-wrap: wrap;">
 
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style="margin-bottom: 25px;">
-                <div class="sifit-official-badge-card wow fadeInLeft" data-wow-delay="0.3s">
+                <div class="sifit-official-badge-card">
                     <div class="card-crest">
                         <img src="{{ asset('assets/images/logo-sifit.png') }}" alt="Logo SIFIT" class="emblem-sifit" style="height: 60px;">
                     </div>
@@ -169,7 +169,7 @@
             </div>
 
             <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style="margin-bottom: 25px;">
-                <div class="text-holder wow fadeInRight" data-wow-delay="0.3s">
+                <div class="text-holder">
 
                     <div class="title" style="margin-bottom: 16px;">
                         <h2 style="font-size: 24px; font-weight: 800; color: #115566; margin: 0 0 10px;">Informasi dalam Satu Sistem</h2>

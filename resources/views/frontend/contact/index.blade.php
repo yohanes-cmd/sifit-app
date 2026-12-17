@@ -175,11 +175,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-envelope-o" style="color: var(--sifit-accent);"></i> Kontak & Layanan Pengaduan</h1>
                 <p>Saluran komunikasi terpadu dan konsultasi informasi farmasi Dinkes Riau</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -194,7 +194,7 @@
 <section class="sifit-contact-section">
     <div class="container">
 
-        <div class="sifit-contact-master-card wow fadeInUp" data-wow-delay="0.1s">
+        <div class="sifit-contact-master-card">
             <div class="row" style="margin: 0; width: 100%;">
 
                 {{-- KOLOM KIRI: HUB KONTAK RESMI & MAPS --}}

@@ -145,7 +145,7 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 @if($type === 'photo')
                     <h1><i class="fa fa-camera" style="color: var(--sifit-accent);"></i> Galeri Foto</h1>
                     <p>Dokumentasi foto rangkaian kegiatan pelayanan kefarmasian Dinas Kesehatan Provinsi Riau</p>
@@ -157,7 +157,7 @@
                     <p>Dokumentasi foto dan video pelayanan kefarmasian Dinas Kesehatan Provinsi Riau</p>
                 @endif
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -184,7 +184,7 @@
 
         <div class="row" style="display: flex; flex-wrap: wrap;">
             @forelse($galleries as $item)
-                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="0.15s" style="display: flex; margin-bottom: 30px;">
+                <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 30px;">
                     <div class="sifit-gal-card" style="width: 100%;">
 
                         {{-- MEDIA DISPLAY --}}

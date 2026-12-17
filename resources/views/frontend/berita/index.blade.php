@@ -139,11 +139,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-newspaper-o" style="color: var(--sifit-accent);"></i> Berita & Informasi Publik</h1>
                 <p>Warta kesehatan, regulasi farmasi, dan siaran pers resmi Dinas Kesehatan Provinsi Riau</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -164,7 +164,7 @@
 
                 {{-- Status Filter Aktif --}}
                 @if(request('search') || request('category'))
-                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid var(--sifit-primary); border-radius: 6px; padding: 10px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;" class="wow fadeInDown" data-wow-delay="0.05s">
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid var(--sifit-primary); border-radius: 6px; padding: 10px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;" >
                         <span style="font-size: 13px; color: #334155;">
                             <i class="fa fa-filter" style="color: var(--sifit-primary); margin-right: 6px;"></i>
                             Filter: <strong>{{ request('search') ? '"'.request('search').'"' : 'Kategori Terpilih' }}</strong>
@@ -183,7 +183,7 @@
                             $plainExcerpt = trim(html_entity_decode(strip_tags(str_replace('&nbsp;', ' ', $item->content))));
                             $delay = 0.05 + (($index % 4) * 0.08);
                         @endphp
-                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="{{ $delay }}s" style="display: flex; margin-bottom: 20px;">
+                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 20px;">
                             <div class="sifit-news-card" style="width: 100%;">
                                 <div class="sifit-news-thumb">
                                     <img
@@ -246,7 +246,7 @@
 
             {{-- SIDEBAR BERITA TUNGGAL (Unified Single Card) --}}
             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                <div class="sifit-sidebar-unified wow fadeInRight" data-wow-delay="0.1s">
+                <div class="sifit-sidebar-unified">
                     
                     {{-- CARI BERITA --}}
                     <h4 class="sidebar-title">

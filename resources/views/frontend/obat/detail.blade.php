@@ -72,11 +72,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-file-text-o" style="color: var(--sifit-accent);"></i> {{ $product->name }}</h1>
                 <p>Informasi spesifikasi, indikasi, dan ketersediaan farmasi resmi</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -95,18 +95,18 @@
 
         {{-- Flash Messages --}}
         @if(session('success'))
-            <div class="alert alert-success wow fadeInDown" data-wow-delay="0.05s" style="border-radius: 6px; border-left: 4px solid #10b981; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
+            <div class="alert alert-success" style="border-radius: 6px; border-left: 4px solid #10b981; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
                 <i class="fa fa-check-circle" style="margin-right: 6px;"></i> {{ session('success') }}
             </div>
         @endif
 
         @if(session('error'))
-            <div class="alert alert-danger wow fadeInDown" data-wow-delay="0.05s" style="border-radius: 6px; border-left: 4px solid #ef4444; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
+            <div class="alert alert-danger" style="border-radius: 6px; border-left: 4px solid #ef4444; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
                 <i class="fa fa-exclamation-triangle" style="margin-right: 6px;"></i> {{ session('error') }}
             </div>
         @endif
 
-        <div class="sifit-detail-card wow fadeInUp" data-wow-delay="0.1s">
+        <div class="sifit-detail-card">
             <div class="row">
 
                 {{-- FOTO OBAT --}}
@@ -233,7 +233,7 @@
 
         {{-- OBAT TERKAIT --}}
         @if(isset($relatedProducts) && $relatedProducts->count() > 0)
-            <div style="margin-top: 22px;" class="wow fadeInUp" data-wow-delay="0.15s">
+            <div style="margin-top: 22px;" >
                 <div style="margin-bottom: 14px;">
                     <h3 style="font-size: 16px; font-weight: 800; color: #115566; margin: 0 0 6px 0; display: flex; align-items: center; gap: 8px;">
                         <i class="fa fa-cubes" style="color: var(--sifit-accent); font-size: 15px;"></i> Obat Terkait Lainnya

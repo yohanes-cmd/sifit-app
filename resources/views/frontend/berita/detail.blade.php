@@ -212,11 +212,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-newspaper-o" style="color: var(--sifit-accent);"></i> Warta & Siaran Resmi</h1>
                 <p>Publikasi informasi kefarmasian dan kesehatan Dinas Kesehatan Provinsi Riau</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -236,7 +236,7 @@
 
             {{-- ARTIKEL UTAMA (1 Single Clean Card) --}}
             <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12">
-                <div class="sifit-article-container wow fadeInUp" data-wow-delay="0.1s">
+                <div class="sifit-article-container">
 
                     {{-- METADATA BARIS ATAS --}}
                     <div class="sifit-article-meta-row">
@@ -325,7 +325,7 @@
 
             {{-- SIDEBAR TUNGGAL (1 Single Unified Card) --}}
             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                <div class="sifit-sidebar-unified wow fadeInRight" data-wow-delay="0.15s">
+                <div class="sifit-sidebar-unified">
                     
                     {{-- PENCARIAN --}}
                     <h4 class="sidebar-title">

@@ -125,11 +125,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-medkit" style="color: var(--sifit-accent);"></i> Data & Katalog Obat Resmi</h1>
                 <p>Direktori ketersediaan, kategori, dan informasi farmasi Dinas Kesehatan Provinsi Riau</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -146,13 +146,13 @@
 
         {{-- Flash Messages --}}
         @if(session('success'))
-            <div class="alert alert-success wow fadeInDown" data-wow-delay="0.05s" style="border-radius: 6px; border-left: 4px solid #10b981; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
+            <div class="alert alert-success" style="border-radius: 6px; border-left: 4px solid #10b981; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
                 <i class="fa fa-check-circle" style="margin-right: 6px;"></i> {{ session('success') }}
             </div>
         @endif
 
         @if(session('error'))
-            <div class="alert alert-danger wow fadeInDown" data-wow-delay="0.05s" style="border-radius: 6px; border-left: 4px solid #ef4444; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
+            <div class="alert alert-danger" style="border-radius: 6px; border-left: 4px solid #ef4444; margin-bottom: 20px; padding: 10px 16px; font-size: 13px;">
                 <i class="fa fa-exclamation-triangle" style="margin-right: 6px;"></i> {{ session('error') }}
             </div>
         @endif
@@ -161,7 +161,7 @@
 
             {{-- SIDEBAR FILTER TUNGGAL (Unified) --}}
             <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
-                <div class="sifit-sidebar-unified wow fadeInLeft" data-wow-delay="0.1s">
+                <div class="sifit-sidebar-unified">
                     <h4 class="sidebar-title">
                         <i class="fa fa-search" style="color: var(--sifit-accent);"></i> Cari Data Obat
                     </h4>
@@ -216,7 +216,7 @@
             {{-- DAFTAR PRODUK / OBAT --}}
             <div class="col-lg-9 col-md-8 col-sm-12 col-xs-12">
                 {{-- STATUS BAR FILTER --}}
-                <div class="wow fadeInDown" data-wow-delay="0.05s" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                     <p style="margin: 0; color: #64748b; font-size: 13px;">
                         Menampilkan <strong>{{ $products->firstItem() ?? 0 }} - {{ $products->lastItem() ?? 0 }}</strong> dari <strong>{{ $products->total() }}</strong> obat terdaftar
                     </p>
@@ -233,7 +233,7 @@
                             $prodThumb = $product->thumbnail_url ?? asset('assets/images/product-default.svg');
                             $delay = 0.05 + (($index % 6) * 0.06);
                         @endphp
-                        <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12 wow fadeInUp" data-wow-delay="{{ $delay }}s" style="display: flex; margin-bottom: 20px;">
+                        <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12" style="display: flex; margin-bottom: 20px;">
                             <div class="sifit-product-card" style="width: 100%;">
                                 {{-- GAMBAR OBAT --}}
                                 <div style="height: 160px; background: #f8fafc; padding: 12px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #f1f5f9;">
@@ -295,7 +295,7 @@
                                 <h3 style="color: #115566; font-weight: 800; margin-bottom: 6px; font-size: 16px;">Data Obat Tidak Ditemukan</h3>
                                 <p style="color: #64748b; font-size: 13px;">
                                     @if(request('search'))
-                                        Tidak ditemukan obat dengan kata kunci "{{ request('search') }}".
+                                        Tidak ditemukan obat dengan kata kunci"{{ request('search') }}".
                                     @else
                                         Belum ada data obat yang terpublikasi pada kategori ini.
                                     @endif

@@ -15,11 +15,11 @@
 <section class="breadcrumb-area">
     <div class="container">
         <div class="sifit-breadcrumb-wrapper">
-            <div class="sifit-breadcrumb-left wow fadeInLeft" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-left">
                 <h1><i class="fa fa-question-circle" style="color: var(--sifit-accent);"></i> Tanya Jawab (FAQ) SIFIT</h1>
                 <p>Panduan pertanyaan umum dan jawaban seputar layanan informasi farmasi terpadu</p>
             </div>
-            <div class="sifit-breadcrumb-right wow fadeInRight" data-wow-delay="0.1s">
+            <div class="sifit-breadcrumb-right">
                 <ul class="sifit-breadcrumb-list">
                     <li><a href="{{ route('frontend.home') }}"><i class="fa fa-home"></i> Beranda</a></li>
                     <li><i class="fa fa-angle-right"></i></li>
@@ -38,7 +38,7 @@
 <section class="faq-content-area">
     <div class="container">
         
-        <div class="sifit-section-header wow fadeInUp" data-wow-delay="0.1s" style="margin-bottom: 24px;">
+        <div class="sifit-section-header" style="margin-bottom: 24px;">
             <span class="sifit-section-tag">Pusat Bantuan & Edukasi</span>
             <h2 class="sifit-section-title">Pertanyaan yang Sering Diajukan (FAQ)</h2>
             <p class="sifit-section-subtitle">Temukan informasi praktis seputar tata cara pencarian obat, ketersediaan stok, regulasi, dan fitur pelayanan SIFIT Riau.</p>
@@ -51,7 +51,7 @@
                 <div class="accordion-box">
                     
                     @forelse($faqs as $index => $item)
-                        <div class="accordion accordion-block wow fadeInUp" data-wow-delay="{{ 0.1 + ($index * 0.05) }}s">
+                        <div class="accordion accordion-block">
                             <div class="accord-btn {{ $index === 0 ? 'active' : '' }}">
                                 <h4>
                                     <i class="fa fa-question-circle"></i>
@@ -77,7 +77,7 @@
 
             {{-- KOLOM KANAN: SIDEBAR BANTUAN & TAUTAN CEPAT --}}
             <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
-                <div class="wow fadeInRight" data-wow-delay="0.2s">
+                <div>
                     
                     {{-- KARTU HELPDESK RESMI --}}
                     <div class="sifit-card-standard" style="padding: 22px; margin-bottom: 20px; border-top: 4px solid var(--sifit-primary); background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
