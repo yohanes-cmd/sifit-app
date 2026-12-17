@@ -2837,7 +2837,6 @@ body {
 
 .sifit-main-content {
     min-height: 52vh;
-    will-change: opacity, transform;
 }
 
 .sifit-main-content table.table {
@@ -3170,6 +3169,354 @@ body {
         max-width: 100%;
         min-width: 0;
     }
+}
+
+/* SKM Respondents List & Modal */
+.sifit-btn-skm-secondary {
+    background: #ffffff !important;
+    color: var(--sifit-primary, #115566) !important;
+    border: 1px solid rgba(17, 85, 102, 0.3) !important;
+    padding: 11px 20px !important;
+    border-radius: 8px !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.sifit-btn-skm-secondary:hover {
+    background: #f0fdfa !important;
+    border-color: var(--sifit-primary, #115566) !important;
+    color: #0b3a46 !important;
+}
+
+.sifit-skm-respondents {
+    margin-top: 28px;
+}
+
+.sifit-skm-respondents-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sifit-skm-respondents-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sifit-skm-respondents-title i {
+    color: var(--sifit-primary, #115566);
+}
+
+.sifit-skm-respondents-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sifit-skm-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f8fafc;
+    border: 1px solid var(--sifit-border, #e2e8f0);
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+
+.sifit-skm-meta-pill i {
+    color: var(--sifit-primary, #115566);
+}
+
+.sifit-skm-meta-pill--rating i {
+    color: #f59e0b;
+}
+
+.sifit-skm-respondent-card {
+    background: #ffffff;
+    border: 1px solid var(--sifit-border, #e2e8f0);
+    border-radius: 12px;
+    padding: 18px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(17, 85, 102, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sifit-skm-respondent-card:hover {
+    border-color: var(--sifit-accent, #4db6ac);
+    box-shadow: 0 8px 20px rgba(17, 85, 102, 0.08);
+}
+
+.sifit-skm-carousel .owl-stage {
+    display: flex;
+}
+
+.sifit-skm-carousel .owl-item {
+    display: flex;
+    height: auto;
+}
+
+.sifit-skm-slide-item {
+    width: 100%;
+    display: flex;
+    padding: 4px 2px 10px;
+}
+
+.sifit-skm-carousel .owl-nav {
+    display: none !important;
+}
+
+.sifit-skm-carousel .owl-dots {
+    margin-top: 12px !important;
+    text-align: center;
+}
+
+.sifit-skm-carousel .owl-dots .owl-dot span {
+    width: 8px;
+    height: 8px;
+    margin: 4px;
+    background: #cbd5e1;
+    border-radius: 999px;
+    display: inline-block;
+    transition: width 0.25s ease, background 0.25s ease;
+}
+
+.sifit-skm-carousel .owl-dots .owl-dot.active span {
+    width: 22px;
+    background: var(--sifit-primary, #115566);
+}
+
+.sifit-skm-respondent-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.sifit-skm-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #115566 0%, #4db6ac 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+}
+
+.sifit-skm-respondent-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.sifit-skm-respondent-name {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sifit-skm-respondent-instansi {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sifit-skm-respondent-rating {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.sifit-skm-respondent-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 13px;
+}
+
+.sifit-skm-respondent-stars .star-filled {
+    color: #f59e0b;
+}
+
+.sifit-skm-respondent-stars .star-empty {
+    color: #cbd5e1;
+}
+
+.sifit-skm-respondent-score-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sifit-primary, #115566);
+    background: #f0fdfa;
+    border: 1px solid rgba(77, 182, 172, 0.35);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.sifit-skm-respondent-comment {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.55;
+    margin: 0 0 12px;
+    flex: 1;
+}
+
+.sifit-skm-respondent-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: #64748b;
+}
+
+.sifit-skm-respondent-service {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    color: var(--sifit-primary, #115566);
+}
+
+.sifit-skm-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sifit-skm-alert--success {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+}
+
+.sifit-skm-alert--error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+/* SKM Modal Form */
+.modal-backdrop {
+    z-index: 100040 !important;
+}
+
+.sifit-skm-modal {
+    z-index: 100050 !important;
+}
+
+.sifit-skm-modal .modal-content {
+    border-radius: 14px;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(7, 37, 44, 0.25);
+}
+
+.sifit-skm-modal .modal-header {
+    background: linear-gradient(135deg, #0b3a46 0%, #115566 100%);
+    color: #ffffff;
+    padding: 18px 22px;
+    border-bottom: 3px solid var(--sifit-accent, #4db6ac);
+}
+
+.sifit-skm-modal .modal-header .close {
+    color: #ffffff;
+    opacity: 0.85;
+    text-shadow: none;
+    font-size: 24px;
+}
+
+.sifit-skm-modal .modal-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.sifit-skm-modal .modal-body {
+    padding: 22px;
+}
+
+.sifit-skm-rating-picker {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sifit-skm-rating-option {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+
+.sifit-skm-rating-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sifit-skm-rating-option span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.sifit-skm-rating-option span i {
+    color: #f59e0b;
+}
+
+.sifit-skm-rating-option input:checked + span {
+    background: #f0fdfa;
+    border-color: var(--sifit-primary, #115566);
+    color: var(--sifit-primary, #115566);
+    box-shadow: 0 0 0 2px rgba(77, 182, 172, 0.25);
 }
 
 

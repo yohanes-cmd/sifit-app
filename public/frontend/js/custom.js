@@ -321,6 +321,64 @@ function serviceCarousel() {
 
 
 //=== History Carousel ===
+function skmResponsesCarousel() {
+    var $innerModal = $('#sifit-main-content #skmModal');
+    if ($innerModal.length) {
+        $('body > #skmModal').remove();
+        $innerModal.appendTo('body');
+    }
+
+    var $skmForm = $('#sifitSkmForm');
+    if ($skmForm.length && !$skmForm.data('sifitBound')) {
+        $skmForm.data('sifitBound', true).on('submit', function() {
+            var $btn = $('#sifitSkmSubmitBtn');
+            if ($btn.length) {
+                $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i> Mengirim...');
+            }
+        });
+    }
+
+    var $carousel = $('.sifit-skm-carousel');
+    if (!$carousel.length || typeof $.fn.owlCarousel !== 'function') {
+        return;
+    }
+
+    if ($carousel.hasClass('owl-loaded')) {
+        return;
+    }
+
+    var itemCount = parseInt($carousel.attr('data-count') || '0', 10);
+
+    $carousel.owlCarousel({
+        loop: itemCount > 3,
+        margin: 20,
+        nav: false,
+        dots: itemCount > 1,
+        autoplay: itemCount > 3,
+        autoplayTimeout: 3500,
+        autoplayHoverPause: true,
+        smartSpeed: 800,
+        slideBy: 1,
+        responsive: {
+            0: {
+                items: 1,
+                loop: itemCount > 1,
+                autoplay: itemCount > 1
+            },
+            640: {
+                items: 2,
+                loop: itemCount > 2,
+                autoplay: itemCount > 2
+            },
+            992: {
+                items: 3,
+                loop: itemCount > 3,
+                autoplay: itemCount > 3
+            }
+        }
+    });
+}
+
 function certificatesCarousel() {
     if ($('.certificates').length) {
         $('.certificates').owlCarousel({
@@ -1084,6 +1142,7 @@ function initSifitPageTransitions() {
                 tooltip();
             }
 
+            skmResponsesCarousel();
             initSifitGsapAnimations();
             initSifitMicroInteractions();
             isNavigating = false;
@@ -1171,6 +1230,7 @@ jQuery(document).ready(function () {
         timepicker ();
         tooltip ();
         certificatesCarousel ();
+        skmResponsesCarousel ();
         eventCarousel ()
   
 

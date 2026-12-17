@@ -494,15 +494,38 @@
                     <p class="sifit-skm-desc">{{ $skmDeskripsi }}</p>
 
                     <div class="sifit-skm-actions">
-                        <a
-                            href="{{ $skmTargetUrl }}"
-                            @if($skmLinkUrl) target="_blank" rel="noopener noreferrer" @endif
-                            class="sifit-btn-skm-primary"
-                        >
-                            <i class="fa fa-pencil-square-o"></i>
-                            <span>{{ $skmLabelTombol }}</span>
-                            <i class="fa {{ $skmLinkUrl ? 'fa-external-link' : 'fa-arrow-right' }}"></i>
-                        </a>
+                        @if($skmLinkUrl)
+                            <a
+                                href="{{ $skmTargetUrl }}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="sifit-btn-skm-primary"
+                            >
+                                <i class="fa fa-pencil-square-o"></i>
+                                <span>{{ $skmLabelTombol }}</span>
+                                <i class="fa fa-external-link"></i>
+                            </a>
+                            <button
+                                type="button"
+                                class="sifit-btn-skm-secondary"
+                                data-toggle="modal"
+                                data-target="#skmModal"
+                            >
+                                <i class="fa fa-star"></i>
+                                <span>Beri Penilaian Langsung</span>
+                            </button>
+                        @else
+                            <button
+                                type="button"
+                                class="sifit-btn-skm-primary"
+                                data-toggle="modal"
+                                data-target="#skmModal"
+                            >
+                                <i class="fa fa-pencil-square-o"></i>
+                                <span>{{ $skmLabelTombol }}</span>
+                                <i class="fa fa-arrow-right"></i>
+                            </button>
+                        @endif
 
                         <span class="sifit-skm-note">
                             <i class="fa fa-shield"></i> Pengisian singkat &amp; mendukung mutu pelayanan publik
@@ -559,8 +582,183 @@
                     @endif
                 </div>
             </div>
+
+            @if(session('skm_success'))
+                <div class="sifit-skm-alert sifit-skm-alert--success">
+                    <i class="fa fa-check-circle"></i>
+                    <span>{{ session('skm_success') }}</span>
+                </div>
+            @endif
+
+            @if($errors->hasAny(['nama_responden', 'instansi', 'layanan_dinilai', 'rating', 'komentar']))
+                <div class="sifit-skm-alert sifit-skm-alert--error">
+                    <i class="fa fa-exclamation-circle"></i>
+                    <span>{{ $errors->first() }}</span>
+                </div>
+            @endif
+
+            {{-- DAFTAR RESPONDEN YANG SUDAH MEMBERIKAN KEPUASAN (SKM) --}}
+            <div class="sifit-skm-respondents">
+                <div class="sifit-skm-respondents-header">
+                    <h3 class="sifit-skm-respondents-title">
+                        <i class="fa fa-users"></i>
+                        <span>Partisipasi &amp; Penilaian Kepuasan (SKM)</span>
+                    </h3>
+                    <div class="sifit-skm-respondents-meta">
+                        <span class="sifit-skm-meta-pill">
+                            <i class="fa fa-check-circle"></i>
+                            {{ $skmTotalCount ?? 0 }} Responden Terdaftar
+                        </span>
+                        @if(!empty($skmAverageRating))
+                            <span class="sifit-skm-meta-pill sifit-skm-meta-pill--rating">
+                                <i class="fa fa-star"></i>
+                                Rata-rata {{ number_format($skmAverageRating, 1) }} / 5.0
+                            </span>
+                        @endif
+                    </div>
+                </div>
+
+                @if(($skmResponses ?? collect())->isNotEmpty())
+                    <div class="sifit-skm-carousel owl-carousel owl-theme" data-count="{{ $skmResponses->count() }}">
+                        @foreach($skmResponses as $responden)
+                            <div class="sifit-skm-slide-item">
+                                <div class="sifit-skm-respondent-card">
+                                    <div class="sifit-skm-respondent-top">
+                                        <div class="sifit-skm-avatar" aria-hidden="true">{{ $responden->initials }}</div>
+                                        <div class="sifit-skm-respondent-info">
+                                            <h4 class="sifit-skm-respondent-name" title="{{ $responden->nama_responden }}">
+                                                {{ $responden->nama_responden }}
+                                            </h4>
+                                            <p class="sifit-skm-respondent-instansi" title="{{ $responden->instansi ?: 'Masyarakat Umum' }}">
+                                                {{ $responden->instansi ?: 'Masyarakat Umum' }}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="sifit-skm-respondent-rating">
+                                        <div class="sifit-skm-respondent-stars" aria-label="Rating {{ $responden->rating }} dari 5">
+                                            @for($star = 1; $star <= 5; $star++)
+                                                <i class="fa fa-star {{ $star <= $responden->rating ? 'star-filled' : 'star-empty' }}"></i>
+                                            @endfor
+                                        </div>
+                                        <span class="sifit-skm-respondent-score-badge">{{ $responden->rating }}/5</span>
+                                    </div>
+
+                                    @if($responden->komentar)
+                                        <p class="sifit-skm-respondent-comment">
+                                            "{{ \Illuminate\Support\Str::limit($responden->komentar, 130) }}"
+                                        </p>
+                                    @else
+                                        <p class="sifit-skm-respondent-comment" style="color: #94a3b8; font-style: italic;">
+                                            Telah berpartisipasi mengisi Survei Kepuasan Masyarakat SIFIT.
+                                        </p>
+                                    @endif
+
+                                    <div class="sifit-skm-respondent-footer">
+                                        <span class="sifit-skm-respondent-service" title="{{ $responden->layanan_dinilai ?: 'Layanan Portal SIFIT' }}">
+                                            <i class="fa fa-tag"></i> {{ $responden->layanan_dinilai ?: 'Layanan Portal SIFIT' }}
+                                        </span>
+                                        <span>
+                                            {{ $responden->submitted_at ? $responden->submitted_at->translatedFormat('d M Y') : '' }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 24px; text-align: center; color: #64748b; font-size: 13.5px;">
+                        Belum ada penilaian responden SKM yang ditampilkan. Klik tombol di atas untuk menjadi responden pertama.
+                    </div>
+                @endif
+            </div>
         </div>
     </section>
+
+    {{-- MODAL FORMULIR PENILAIAN SKM --}}
+    <div class="modal fade sifit-skm-modal" id="skmModal" tabindex="-1" role="dialog" aria-labelledby="skmModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="{{ route('frontend.skm.store') }}" method="POST" id="sifitSkmForm">
+                    @csrf
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                        <h4 class="modal-title" id="skmModalLabel">
+                            <i class="fa fa-pencil-square-o"></i> Formulir Survei Kepuasan Masyarakat (SKM)
+                        </h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="skm_nama_responden" style="font-weight: 700; color: #1e293b;">Nama Lengkap <span style="color: #dc2626;">*</span></label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="skm_nama_responden"
+                                name="nama_responden"
+                                value="{{ old('nama_responden') }}"
+                                placeholder="Contoh: Budi Santoso / Apt. Rina Marlina"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skm_instansi" style="font-weight: 700; color: #1e293b;">Instansi / Asal Masyarakat</label>
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="skm_instansi"
+                                name="instansi"
+                                value="{{ old('instansi') }}"
+                                placeholder="Contoh: Puskesmas Sukajadi / Masyarakat Umum"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="skm_layanan_dinilai" style="font-weight: 700; color: #1e293b;">Layanan yang Dinilai</label>
+                            <select class="form-control" id="skm_layanan_dinilai" name="layanan_dinilai">
+                                <option value="Informasi &amp; Ketersediaan Farmasi" {{ old('layanan_dinilai') === 'Informasi & Ketersediaan Farmasi' ? 'selected' : '' }}>Informasi &amp; Ketersediaan Farmasi</option>
+                                <option value="Permohonan &amp; Distribusi Obat OPD" {{ old('layanan_dinilai') === 'Permohonan & Distribusi Obat OPD' ? 'selected' : '' }}>Permohonan &amp; Distribusi Obat OPD</option>
+                                <option value="Edukasi Penggunaan Obat (DAGUSIBU)" {{ old('layanan_dinilai') === 'Edukasi Penggunaan Obat (DAGUSIBU)' ? 'selected' : '' }}>Edukasi Penggunaan Obat (DAGUSIBU)</option>
+                                <option value="Layanan Informasi &amp; Pengaduan" {{ old('layanan_dinilai') === 'Layanan Informasi & Pengaduan' ? 'selected' : '' }}>Layanan Informasi &amp; Pengaduan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label style="font-weight: 700; color: #1e293b; display: block;">Tingkat Kepuasan <span style="color: #dc2626;">*</span></label>
+                            <div class="sifit-skm-rating-picker">
+                                @for($score = 5; $score >= 1; $score--)
+                                    <label class="sifit-skm-rating-option">
+                                        <input type="radio" name="rating" value="{{ $score }}" {{ (int) old('rating', 5) === $score ? 'checked' : '' }} required>
+                                        <span><i class="fa fa-star"></i> {{ $score }}</span>
+                                    </label>
+                                @endfor
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label for="skm_komentar" style="font-weight: 700; color: #1e293b;">Kesan, Masukan, atau Saran (Opsional)</label>
+                            <textarea
+                                class="form-control"
+                                id="skm_komentar"
+                                name="komentar"
+                                rows="3"
+                                maxlength="500"
+                                placeholder="Tuliskan pengalaman atau masukan Anda terhadap pelayanan SIFIT..."
+                            >{{ old('komentar') }}</textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="background: #f8fafc; border-top: 1px solid #e2e8f0;">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Batal</button>
+                        <button type="submit" class="sifit-btn-skm-primary" id="sifitSkmSubmitBtn" style="border: none;">
+                            <i class="fa fa-paper-plane"></i> Kirim Penilaian SKM
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endif
 
 {{-- ==========================================================================

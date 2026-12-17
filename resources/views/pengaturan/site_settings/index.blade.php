@@ -339,6 +339,88 @@
             </div>
         </form>
     </div>
+
+    {{-- DAFTAR RESPONDEN SKM YANG MASUK --}}
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <h5 class="mb-0 fw-bold text-dark">
+                    <i class="las la-users me-1 text-primary"></i> Daftar Responden Survei Kepuasan (SKM)
+                </h5>
+                <small class="text-muted">Menampilkan daftar responden yang memberikan penilaian kepuasan di halaman Beranda.</small>
+            </div>
+            <span class="badge bg-primary-subtle text-primary px-3 py-2">
+                Total: {{ ($skmResponses ?? collect())->count() }} Data Terbaru
+            </span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="ps-3">Responden</th>
+                            <th>Layanan Dinilai</th>
+                            <th>Rating</th>
+                            <th>Komentar</th>
+                            <th>Status</th>
+                            <th class="text-end pe-3">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse(($skmResponses ?? collect()) as $item)
+                            <tr>
+                                <td class="ps-3">
+                                    <div class="fw-semibold text-dark">{{ $item->nama_responden }}</div>
+                                    <small class="text-muted">{{ $item->instansi ?: 'Masyarakat Umum' }}</small>
+                                </td>
+                                <td>
+                                    <span class="small">{{ $item->layanan_dinilai ?: '-' }}</span>
+                                    <div><small class="text-muted">{{ $item->submitted_at ? $item->submitted_at->format('d/m/Y H:i') : '' }}</small></div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-warning text-dark">{{ $item->rating }} / 5</span>
+                                </td>
+                                <td style="max-width: 280px;">
+                                    <span class="small text-muted">{{ $item->komentar ? \Illuminate\Support\Str::limit($item->komentar, 90) : '-' }}</span>
+                                </td>
+                                <td>
+                                    @if($item->is_published)
+                                        <span class="badge bg-success">Ditampilkan</span>
+                                    @else
+                                        <span class="badge bg-secondary">Disembunyikan</span>
+                                    @endif
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div class="d-inline-flex gap-1">
+                                        <form action="{{ route('skm-responses.toggle', $item) }}" method="POST">
+                                            @csrf
+                                            @method('PATCH')
+                                            <button type="submit" class="btn btn-sm btn-outline-secondary" title="{{ $item->is_published ? 'Sembunyikan' : 'Tampilkan' }}">
+                                                <i class="las {{ $item->is_published ? 'la-eye-slash' : 'la-eye' }}"></i>
+                                            </button>
+                                        </form>
+                                        <form action="{{ route('skm-responses.destroy', $item) }}" method="POST" onsubmit="return confirm('Hapus data responden SKM ini?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus">
+                                                <i class="las la-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-4">
+                                    Belum ada responden yang mengisi Survei Kepuasan Masyarakat (SKM).
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 @push('scripts')

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\SiteSetting;
+use App\Models\SkmResponse;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -244,6 +245,58 @@ class FrontendContentSeeder extends Seeder
                     'status' => 'published',
                     'published_at' => now(),
                     'is_active' => true,
+                ]
+            );
+        }
+
+        // 4. SAMPLE SKM RESPONSES (Partisipasi Kepuasan Masyarakat & Faskes)
+        $skmSamples = [
+            [
+                'nama_responden' => 'Apt. Rina Marlina, S.Farm',
+                'instansi' => 'UPT Puskesmas Sukajadi, Pekanbaru',
+                'layanan_dinilai' => 'Permohonan & Distribusi Obat OPD',
+                'rating' => 5,
+                'komentar' => 'Alur permohonan obat dan pelacakan status distribusi sangat jelas serta responsif.',
+                'submitted_at' => now()->subDays(2),
+            ],
+            [
+                'nama_responden' => 'dr. Hendra Wijaya',
+                'instansi' => 'RSUD Petala Bumi Provinsi Riau',
+                'layanan_dinilai' => 'Informasi & Ketersediaan Farmasi',
+                'rating' => 5,
+                'komentar' => 'Portal informasi kefarmasian sangat membantu koordinasi kebutuhan obat daerah.',
+                'submitted_at' => now()->subDays(5),
+            ],
+            [
+                'nama_responden' => 'Siti Nurhaliza',
+                'instansi' => 'Masyarakat Umum — Pekanbaru',
+                'layanan_dinilai' => 'Edukasi Penggunaan Obat (DAGUSIBU)',
+                'rating' => 5,
+                'komentar' => 'Panduan DAGUSIBU mudah dipahami dan informasinya resmi dari Dinas Kesehatan.',
+                'submitted_at' => now()->subDays(8),
+            ],
+            [
+                'nama_responden' => 'M. Yusuf Pratama',
+                'instansi' => 'Puskesmas Siak Hulu, Kampar',
+                'layanan_dinilai' => 'Layanan Informasi & Pengaduan',
+                'rating' => 4,
+                'komentar' => 'Pelayanan ramah dan dokumentasi kegiatan kefarmasian tersaji transparan.',
+                'submitted_at' => now()->subDays(12),
+            ],
+        ];
+
+        foreach ($skmSamples as $skmSample) {
+            SkmResponse::firstOrCreate(
+                [
+                    'nama_responden' => $skmSample['nama_responden'],
+                    'instansi' => $skmSample['instansi'],
+                ],
+                [
+                    'layanan_dinilai' => $skmSample['layanan_dinilai'],
+                    'rating' => $skmSample['rating'],
+                    'komentar' => $skmSample['komentar'],
+                    'is_published' => true,
+                    'submitted_at' => $skmSample['submitted_at'],
                 ]
             );
         }

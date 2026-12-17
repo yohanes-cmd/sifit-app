@@ -397,6 +397,8 @@
         <span class="fa fa-arrow-up"></span>
     </div>
 
+    @stack('modals')
+
     {{-- JAVASCRIPT ASSETS --}}
     <script src="{{ asset('frontend/js/jquery-1.11.1.min.js') }}"></script>
     <script src="{{ asset('frontend/js/bootstrap.min.js') }}"></script>

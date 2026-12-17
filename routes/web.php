@@ -19,6 +19,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProgramController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SiteSettingController;
+use App\Http\Controllers\SkmResponseController;
 use App\Http\Controllers\StatusKantorController;
 use App\Http\Controllers\StokObatController;
 use App\Http\Controllers\SubKategoriController;
@@ -28,6 +29,7 @@ use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\News;
+use App\Models\SkmResponse;
 use Illuminate\Support\Facades\Route;
 
 // --- Root Redirect ---
@@ -147,6 +149,8 @@ Route::middleware('auth')->group(function () {
     // Pengaturan
     Route::get('/site-settings', [SiteSettingController::class, 'index'])->name('site-settings.index');
     Route::put('/site-settings', [SiteSettingController::class, 'update'])->name('site-settings.update');
+    Route::patch('/skm-responses/{skmResponse}/toggle', [SkmResponseController::class, 'togglePublish'])->name('skm-responses.toggle');
+    Route::delete('/skm-responses/{skmResponse}', [SkmResponseController::class, 'destroy'])->name('skm-responses.destroy');
     Route::resource('faq', FaqController::class);
     Route::resource('pejabat', PejabatController::class);
     Route::resource('program', ProgramController::class);
@@ -165,9 +169,22 @@ Route::get('/home', function () {
         ->get();
 
     $latestGalleries = Gallery::active()->take(6)->get();
+    $skmResponses = SkmResponse::published()->take(12)->get();
+    $skmTotalCount = SkmResponse::published()->count();
+    $skmAverageRating = $skmTotalCount > 0 ? round((float) SkmResponse::published()->avg('rating'), 1) : null;
 
-    return view('frontend.home.index', compact('latestNews', 'latestGalleries'));
+    return view('frontend.home.index', compact(
+        'latestNews',
+        'latestGalleries',
+        'skmResponses',
+        'skmTotalCount',
+        'skmAverageRating'
+    ));
 })->name('frontend.home');
+
+Route::post('/skm', [SkmResponseController::class, 'store'])
+    ->name('frontend.skm.store')
+    ->middleware('throttle:10,1');
 
 Route::get('/about', function () {
     $totalNews = News::where('status', 'publish')->count();

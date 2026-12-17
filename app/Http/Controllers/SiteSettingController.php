@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\SiteSetting;
+use App\Models\SkmResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -16,8 +17,9 @@ class SiteSettingController extends Controller
     public function index(): View
     {
         $settings = SiteSetting::all()->pluck('value', 'key');
+        $skmResponses = SkmResponse::orderByDesc('submitted_at')->orderByDesc('id')->take(30)->get();
 
-        return view('pengaturan.site_settings.index', compact('settings'));
+        return view('pengaturan.site_settings.index', compact('settings', 'skmResponses'));
     }
 
     /**
