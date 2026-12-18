@@ -1145,6 +1145,9 @@ function initSifitPageTransitions() {
             skmResponsesCarousel();
             initSifitGsapAnimations();
             initSifitMicroInteractions();
+            if (typeof ScrollTrigger !== 'undefined') {
+                ScrollTrigger.refresh();
+            }
             isNavigating = false;
         }).catch(function() {
             window.location.href = targetUrl;
@@ -1205,6 +1208,7 @@ function initSifitPageTransitions() {
 jQuery(document).ready(function () {
 	(function ($) {
         // add your functions
+        skmResponsesCarousel ();
         initSifitGsapAnimations ();
         initSifitMicroInteractions ();
         initSifitPageTransitions ();
@@ -1230,7 +1234,6 @@ jQuery(document).ready(function () {
         timepicker ();
         tooltip ();
         certificatesCarousel ();
-        skmResponsesCarousel ();
         eventCarousel ()
   
 
